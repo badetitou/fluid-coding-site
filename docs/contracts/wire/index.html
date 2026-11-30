@@ -288,8 +288,23 @@ pull request URLs. A brief is derived, not stored:</p>
 <td><code>GET /tasks/{key}/local.md</code></td>
 <td><code>{ "markdown": "..." }</code> for local tasks only</td>
 </tr>
+<tr>
+<td><code>POST /tasks/intake</code></td>
+<td>durable follow-up run: <code>{ messages, conversationId?, currentSet? }</code> → <code>{ conversationId, agent }</code>; the transcript is bounded to 40 messages of 8,000 bytes ending with a user message</td>
+</tr>
+<tr>
+<td><code>GET /tasks/intake/{conversationId}</code></td>
+<td>settled <code>{ reply, draft, set, questions }</code>; pending → 400, failed → 502, unknown id → 404</td>
+</tr>
 </tbody>
 </table>
+<p>An intake reply is one JSON object parsed only by Rust (<code>parse_reply</code>); the zod mirror in
+<code>packages/contracts/src/tasks.ts</code> validates the same shape in the web client. <code>questions</code> is
+<code>null</code> or an <code>AgentQuestion[]</code> (<code>id</code>, <code>items</code> with <code>key</code>, <code>header</code>, <code>question</code>, <code>multiple</code>, <code>custom</code>
+and 2–5 <code>options</code>). At most two cards per turn, at most four items per card, unique ids and keys,
+and <code>draft</code>/<code>set</code> must stay null while questions are open (<a href="/fluid-coding-site/docs/decisions/ADR-0051-intake-questions-in-contract/">ADR-0051</a>).
+Answers are appended to the same transcript on the next <code>POST /tasks/intake</code>; there is no answer
+endpoint and no provider tool dependency.</p>
 <p>Local Markdown uses <code>board.py</code> frontmatter (<code>id</code>, <code>title</code>, <code>status</code>, <code>parent</code>, <code>branch</code>, <code>remote</code>,
 <code>created</code>, <code>updated</code>, <code>labels</code>, <code>assignees</code>, <code>milestone</code>, plus <code>remote_key</code> and fluid link keys) and a
 body with <code>## Context</code>, <code>## Acceptance criteria</code> checkboxes and <code>## Out of scope</code>. Parsing tolerates
