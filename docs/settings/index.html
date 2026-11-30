@@ -12,46 +12,44 @@ shown as an alert in the Project tab rather than being hidden behind a loading n
 <tr>
 <th>id</th>
 <th>label</th>
-<th>default command</th>
+<th>default command (ACP agent)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>opencode</code></td>
 <td>opencode</td>
-<td><code>opencode run --format json</code></td>
+<td><code>opencode acp</code></td>
 </tr>
 <tr>
 <td><code>codex</code></td>
 <td>Codex</td>
-<td><code>codex exec --json</code></td>
+<td><code>codex-acp</code> (<code>npm i -g @agentclientprotocol/codex-acp</code>)</td>
 </tr>
 <tr>
 <td><code>claude</code></td>
 <td>Claude</td>
-<td><code>claude -p --output-format json</code></td>
+<td><code>claude-agent-acp</code> (<code>npm i -g @agentclientprotocol/claude-agent-acp</code>)</td>
 </tr>
 <tr>
 <td><code>copilot</code></td>
 <td>Copilot</td>
-<td><code>copilot -p</code></td>
+<td><code>copilot --acp</code></td>
 </tr>
 <tr>
-<td><code>ollama</code></td>
-<td>Ollama</td>
-<td>from the first installed model</td>
+<td><code>dsh</code></td>
+<td>DeepSeek Harness</td>
+<td><code>dsh --profile acp</code></td>
 </tr>
 </tbody>
 </table>
-<p>Defaults are one-shot and, where supported, ask for JSON so the dock can show a real answer or a
-real error. They can be overridden per provider. Ollama has no hard-coded model: the server reads
-the names from the local daemon (<code>GET /api/tags</code>, <code>OLLAMA_HOST</code> or <code>http://127.0.0.1:11434</code>), the UI
-offers those names, and saving remembers <code>ollama run &lt;model&gt;</code>. The first installed model is the
-proposed default; the last saved choice wins on later runs
-(<a href="/fluid-coding-site/docs/decisions/ADR-0026-ollama-provider/">ADR-0026</a>). With no installed model the dock reports the
-missing model instead of guessing. Ollama’s CLI returns plain text rather than the agent JSON
-object, so the dock shows the answer as a message; patches still require a model that follows the
-requested JSON contract.</p>
+<p>Every provider is an Agent Client Protocol agent (<a href="/fluid-coding-site/docs/decisions/ADR-0054-agents-through-acp/">ADR-0054</a>).
+The command can be overridden per provider. The model is not part of the command: the adapter applies
+the model chosen in the chat (opencode’s installed models, Claude’s <code>opus</code>, <code>sonnet</code> and <code>haiku</code>).
+Ollama is no longer a provider; reach it through an ACP agent configured with an Ollama model. A saved
+Ollama selection reads as no selection, and a saved pre-ACP override (<code>opencode run ...</code>,
+<code>claude -p ...</code>, <code>codex exec ...</code>, <code>copilot -p ...</code>) reads as the provider’s ACP default; the model it
+named, if any, becomes the chat’s model choice for that provider.</p>
 <ul>
 <li><strong>Autodetection</strong> is a deterministic executable lookup of the first token of the effective
 command: the inherited <code>PATH</code>, then Homebrew (<code>/opt/homebrew/bin</code>, <code>/opt/homebrew/sbin</code>),
