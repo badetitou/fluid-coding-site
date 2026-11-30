@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ADR-0053 — Initial JS budget raised to 160 KB gzip for UI standardisation · fluid-coding</title><meta name="description" content="- Status: accepted"><meta property="og:title" content="ADR-0053 — Initial JS budget raised to 160 KB gzip for UI standardisation · fluid-coding"><meta property="og:description" content="- Status: accepted"><link rel="icon" type="image/svg+xml" href="/fluid-coding-site/demo/logo.svg"><link rel="stylesheet" href="/fluid-coding-site/_astro/SiteLayout.DBjjiOAW.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner"><a class="brand" href="/fluid-coding-site/"><img src="/fluid-coding-site/demo/logo.svg" alt="" width="30" height="30"><span>fluid-coding</span></a><nav class="nav-links" aria-label="Main navigation"><a class="nav-link" href="/fluid-coding-site/">Overview</a><a class="nav-link" href="/fluid-coding-site/#how-it-works">How it works</a><a class="nav-link" href="/fluid-coding-site/#faq">FAQ</a><a class="nav-link nav-download" href="/fluid-coding-site/#download">Download</a></nav></div></header><main id="main" class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/fluid-coding-site/docs/">Docs</a> <span aria-hidden="true">/</span> ADR-0053 — Initial JS budget raised to 160 KB gzip for UI standardisation</nav><article class="prose"><h1 id="adr-0053--initial-js-budget-raised-to-160-kb-gzip-for-ui-standardisation">ADR-0053 — Initial JS budget raised to 160 KB gzip for UI standardisation</h1>
+<ul>
+<li>Status: accepted</li>
+<li>Date: 2026-11-30</li>
+<li>Deciders: Benoit</li>
+<li>Relates to: <code>docs/design/ui-readability-and-docking.md</code>, <code>docs/quality/performance.md</code></li>
+</ul>
+<h2 id="context">Context</h2>
+<p>The UI audit in <code>docs/design/ui-readability-and-docking.md</code> found that readability suffers from values that
+bypass the design tokens (171 font sizes, 18 radii, hard-coded colours, text glyphs as icons) and that the
+agent dock has no layout model. Standardising this may need small, headless dependencies (an icon set with
+per-icon imports, a resizable-panels primitive for the dock). On 2026-11-30 the initial JS measured
+149.3 KiB gzip against a 150 KiB budget, which leaves no room for any of them.</p>
+<h2 id="decision">Decision</h2>
+<ol>
+<li><strong>The initial JS budget is 160 KiB gzip</strong> (<code>scripts/check-bundle.mjs</code>, <code>docs/quality/performance.md</code>).</li>
+<li><strong>The extra 10 KiB is for UI standardisation only</strong>: icons, a headless layout or menu primitive, and the
+dock layout model. Features keep living inside the old envelope or in lazy chunks.</li>
+<li><strong>Still excluded:</strong> antd and any full component framework or CSS-in-JS runtime in the coding shell
+(<code>AGENTS.md</code> rule 3, <code>docs/architecture.md</code> §8).</li>
+<li><strong>Style lint is dev-only.</strong> stylelint and its plugins never ship in the bundle.</li>
+<li>Each PR that adds a dependency records its gzip size and the new initial total, as rule 7 of the
+performance budgets already requires.</li>
+</ol>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li>The gate stays a hard gate; only the number moves.</li>
+<li>If the standardisation lands under 150 KiB, the budget can be lowered back in a later ADR.</li>
+</ul>
+</article><p class="source-note">Source: <a href="https://github.com/badetitou/fluid-coding/blob/main/docs/decisions/ADR-0053-bundle-budget-ui-standardisation.md">docs/decisions/ADR-0053-bundle-budget-ui-standardisation.md</a>· synced into this static site by <code>scripts/sync-docs.mjs</code></p></main><footer class="site-footer"><div class="container footer-inner"><span>fluid-coding — a local workbench for reviewing agent-written code.</span><nav class="footer-links" aria-label="Footer navigation"><a class="footer-docs" href="/fluid-coding-site/docs/">Documentation</a><a href="https://github.com/badetitou/fluid-coding">GitHub ↗</a></nav></div></footer></body></html>

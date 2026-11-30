@@ -38,7 +38,7 @@ record the result in the PR.</p>
 </tr>
 <tr>
 <td>Initial JS, gzip</td>
-<td>&lt; 150 KB</td>
+<td>&lt; 160 KB (ADR-0053)</td>
 <td><code>scripts/check-bundle.mjs</code></td>
 </tr>
 <tr>
@@ -68,7 +68,7 @@ record the result in the PR.</p>
 </tr>
 </tbody>
 </table>
-<p>The <code>@xyflow/react</code> v13 chunk for the lazy <code>/analysis</code> route is excluded from the 150 KB initial JS
+<p>The <code>@xyflow/react</code> v13 chunk for the lazy <code>/analysis</code> route is excluded from the 160 KB initial JS
 budget; its gzip size is still recorded in the PR when the chunk lands.</p>
 <p>WASM adds: one transfer of the graph per generation, no per-cell crossing, worker-owned instance,
 and a hard cap of 50 ms main-thread work per interaction.</p>
