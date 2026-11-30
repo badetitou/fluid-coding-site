@@ -13,7 +13,8 @@ Drag-and-drop or paste. Detection runs on blur or Enter, offline, through the ex
 <li><strong>Confirmation card</strong> appears when the folder is found: name, repository count, languages, a <code>Found</code> tag.
 Nothing to fill in.</li>
 <li><strong>Details</strong> (collapsed <code>&lt;details&gt;</code>): name, suggested plugins, permissions, open questions. Opening it does not
-change the default; the proposal stays valid without touching it.</li>
+change the default; the proposal stays valid without touching it. A GitHub URL is the remote Pharo
+front door: it proposes a metadata-only project with <code>pharo-live</code>, never a local scan.</li>
 <li><strong>Create project</strong> is the only primary action. It applies the proposal, writes <code>.fluid-coding/project.json</code>,
 activates the project, then goes to the map (same as today’s apply).</li>
 </ol>
