@@ -25,7 +25,8 @@ the lower-level textarea/send primitive; <code>AgentControls</code> stays the ch
 <li>
 <p><strong>Keep the two flows separate.</strong> The dock keeps its local <code>useAgentWorkbench</code> reducer and server
 sessions. Home keeps the pure <code>taskComposer</code> reducer through <code>createComposerRunner</code> and its draft
-card. No browser-local conversation store, no new selection events and no shared active id.</p>
+card. No browser-local conversation store, no implicit selection events and no shared active id
+(the explicit handoff added below is the sole exception, and it only targets the dock).</p>
 </li>
 <li>
 <p><strong>Provider and model are genuinely shared.</strong> <code>hooks/useChatSettings.ts</code> reads and patches the same
@@ -65,6 +66,11 @@ intake endpoint always proposes a draft and receives no files.</li>
 <li>The two fields still have different send shortcuts and separate state. A change to <code>ChatField</code>
 affects both surfaces and needs both test paths.</li>
 <li>Settings loads asynchronously in Home; the initial render shows “loading…” in the provider chip.</li>
+<li>Opening a stored conversation, from Home’s current agent or from a task’s chat list, is an explicit
+user-triggered handoff (<code>fluid:conversation-handoff</code>), buffered until the lazy dock mounts. It only
+calls the dock’s <code>openSession(id)</code>: Home gains no dock tabs, session list or shared active id, and
+nothing announces that work started. The dock keeps the session’s recorded <code>taskKey</code>; the next
+message continues that conversation.</li>
 </ul>
 <h2 id="alternatives-considered">Alternatives considered</h2>
 <ul>

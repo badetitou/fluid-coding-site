@@ -47,6 +47,11 @@ only the polling transport and the rendering components are shared. The ADR-0038
 “no new endpoint or store” is superseded by points 1 and 2 above.</li>
 <li>A client that only understands the old single-shot response must call the new result endpoint
 after the turn settles; both web surfaces do so through the shared hook.</li>
+<li>Opening one of those stored conversations, from Home or from a task’s chat list, is an explicit
+user handoff and never a side effect of intake polling. The typed, buffered
+<code>fluid:conversation-handoff</code> event lets the dock load the session with the same <code>openSession(id)</code> as
+History, including a still-pending turn; Now keeps its own reducer and has no shared active id with
+the dock.</li>
 <li>Polling stays the transport for now (ADR-0041). SSE would remove the timer but needs a second
 delivery path, so it remains out of scope.</li>
 <li>The result endpoint reads the settled text, which includes narration before the last tool call.
