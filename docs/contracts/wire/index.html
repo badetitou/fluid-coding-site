@@ -350,7 +350,7 @@ ignored. A missing file is read as empty so patches can create files. Paths must
 </tr>
 <tr>
 <td><code>POST /edits/{id}/apply</code></td>
-<td>`{ “trust”: “edit”</td>
+<td>`{ “trust”: “ask”</td>
 </tr>
 <tr>
 <td><code>GET /checkpoints</code></td>
@@ -362,13 +362,14 @@ ignored. A missing file is read as empty so patches can create files. Paths must
 </tr>
 </tbody>
 </table>
-<p><code>TrustMode</code> is <code>propose</code>, <code>edit</code>, <code>auto</code> on the wire (snake_case in Rust). Before every write the
+<p><code>TrustMode</code> is <code>task</code>, <code>ask</code>, <code>auto</code> on the wire (ADR-0058); legacy <code>propose</code> and <code>edit</code> are refused
+with a typed error naming the value and the accepted values. Before every write the
 server creates a checkpoint with the exact prior contents; apply uses a temp sibling plus rename, and
 restore writes checkpoint contents back. Restoring a checkpoint for a previously missing file leaves
 an empty file in this first slice. Checkpoints and proposals are in-memory until persistence lands.</p>
 <h2 id="agents-and-narrative">Agents and narrative</h2>
 <p><code>packages/contracts/src/agents.ts</code> mirrors the agent, narrative and plugin registry contracts. An
-<code>AgentRequest</code> has <code>taskKey</code>, <code>prompt</code>, <code>trust</code> (default <code>propose</code>), optional <code>files</code> and <code>brief</code>. An
+<code>AgentRequest</code> has <code>taskKey</code>, <code>prompt</code>, <code>trust</code> (default <code>task</code>), optional <code>files</code> and <code>brief</code>. An
 <code>AgentResponse</code> has <code>agent</code>, <code>session</code>, <code>patches</code>, <code>messages</code> and optional <code>narrative</code>. CLI output is
 validated as untrusted JSON before mapping; process failures become typed plugin errors.</p>
 <p>Routes under <code>/api</code>:</p>
