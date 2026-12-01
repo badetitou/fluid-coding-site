@@ -24,9 +24,11 @@ no header, tabs, history or <strong>New conversation</strong> button on Home.</l
 <li>Provider and model chips write the same machine-level General settings as the dock and Settings →
 General. Mode is fixed to <code>propose</code> and disabled: the intake endpoint does not accept a trust mode.
 The context chip is disabled too: the endpoint sends no files. Both keep a title explaining why.</li>
-<li>The gear popover shows the active command, an intake note and the link to Settings; the dock’s copy
-adds its issue input.</li>
-<li>Status chip: <code>Creates in &lt;project&gt; · ⌘ Enter</code>; the send button title repeats the shortcut.</li>
+<li>The gear popover shows the active command and the link to Settings; the dock’s copy adds its issue
+input.</li>
+<li>No status chip and no Details fold (#198): the mode, provider, model and context chips sit on the
+same row as the gear and Send, and wrap at narrow widths. The send button title gives the shortcut,
+or why it is disabled (offline, open questions); offline also shows in the placeholder.</li>
 <li>Placeholder: “Describe a task for this project…”.</li>
 <li>Phone width (375 px): full width with the page gutter; the draft card stacks its buttons.</li>
 </ul>
@@ -216,14 +218,14 @@ while creating.</p>
 failure passes through, sub-task failure carries the parent.</p>
 </li>
 <li>
-<p><code>components/agent/ChatField.test.tsx</code>: the shared field renders the prompt line, all chips and the
-status, and can disable the mode/context chips for intake.</p>
+<p><code>components/agent/ChatField.test.tsx</code>: the shared field renders the prompt line and all chips with no
+status chip or Details fold, and can disable the mode/context chips for intake.</p>
 </li>
 <li>
 <p><code>components/now/TaskComposer.test.tsx</code>: Home has the same field and labels but no chat-shell controls.</p>
 </li>
 <li>
-<p><code>components/agent/AgentControls.test.tsx</code>: intake status chip and disabled mode/context chips.</p>
+<p><code>components/agent/AgentControls.test.tsx</code>: no status chip, send title, disabled mode/context chips.</p>
 </li>
 <li>
 <p>Board wiring: covered by the existing <code>useTasksBoard</code> consumers and the helper test; no new hook test
