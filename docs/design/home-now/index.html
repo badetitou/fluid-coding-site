@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Home (&quot;Now&quot;) — page spec · fluid-coding</title><meta name="description" content="Status: implemented; the still-deferred fields are listed below. Mockup:"><meta property="og:title" content="Home (&quot;Now&quot;) — page spec · fluid-coding"><meta property="og:description" content="Status: implemented; the still-deferred fields are listed below. Mockup:"><link rel="icon" type="image/svg+xml" href="/fluid-coding-site/demo/logo.svg"><link rel="stylesheet" href="/fluid-coding-site/_astro/SiteLayout.DBjjiOAW.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner"><a class="brand" href="/fluid-coding-site/"><img src="/fluid-coding-site/demo/logo.svg" alt="" width="30" height="30"><span>fluid-coding</span></a><nav class="nav-links" aria-label="Main navigation"><a class="nav-link" href="/fluid-coding-site/">Overview</a><a class="nav-link" href="/fluid-coding-site/#how-it-works">How it works</a><a class="nav-link" href="/fluid-coding-site/#faq">FAQ</a><a class="nav-link nav-download" href="/fluid-coding-site/#download">Download</a></nav></div></header><main id="main" class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/fluid-coding-site/docs/">Docs</a> <span aria-hidden="true">/</span> Home (&quot;Now&quot;) — page spec</nav><article class="prose"><h1 id="home-now--page-spec">Home (“Now”) — page spec</h1>
-<p>Status: implemented; the still-deferred fields are listed below. Mockup:
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Home (&quot;Now&quot;) — page spec · fluid-coding</title><meta name="description" content="Status: implemented as three blocks (see &quot;Three blocks&quot;); the still-deferred fields are listed below. Mockup:"><meta property="og:title" content="Home (&quot;Now&quot;) — page spec · fluid-coding"><meta property="og:description" content="Status: implemented as three blocks (see &quot;Three blocks&quot;); the still-deferred fields are listed below. Mockup:"><link rel="icon" type="image/svg+xml" href="/fluid-coding-site/demo/logo.svg"><link rel="stylesheet" href="/fluid-coding-site/_astro/SiteLayout.DBjjiOAW.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner"><a class="brand" href="/fluid-coding-site/"><img src="/fluid-coding-site/demo/logo.svg" alt="" width="30" height="30"><span>fluid-coding</span></a><nav class="nav-links" aria-label="Main navigation"><a class="nav-link" href="/fluid-coding-site/">Overview</a><a class="nav-link" href="/fluid-coding-site/#how-it-works">How it works</a><a class="nav-link" href="/fluid-coding-site/#faq">FAQ</a><a class="nav-link nav-download" href="/fluid-coding-site/#download">Download</a></nav></div></header><main id="main" class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/fluid-coding-site/docs/">Docs</a> <span aria-hidden="true">/</span> Home (&quot;Now&quot;) — page spec</nav><article class="prose"><h1 id="home-now--page-spec">Home (“Now”) — page spec</h1>
+<p>Status: implemented as three blocks (see “Three blocks”); the still-deferred fields are listed below. Mockup:
 <a href="./home-now-mockup.html"><code>home-now-mockup.html</code></a> — open it in a browser, resize to 375 px, toggle the
 OS light/dark setting.</p>
 <h2 id="purpose">Purpose</h2>
@@ -76,6 +76,54 @@ server source that fills it, read once per request.</p>
 <code>errors: [{ field, message }]</code> (<code>field</code> is an enum of the aggregate’s fields; today only <code>currentAgent</code>,
 the only source that does I/O that can fail), so one failing source degrades one card, never the page.
 The other sources are in memory and cannot fail.</p>
+<h2 id="three-blocks-issue-180-supersedes-the-six-cards-below">Three blocks (issue #180, supersedes the six cards below)</h2>
+<p>Home shows three blocks in one column, in this order. Spec: <code>user-workflows.md</code> §2.1 and §4.1 (choice 1B).
+The aggregate <code>/api/now</code> is unchanged: one request, one Rust aggregate; the client only chooses what to show.</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Shows</th>
+<th>Fields used</th>
+<th>Folds to one line when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Working</strong></td>
+<td>The current agent run (session title, status pill, provider, last activity, <strong>Open conversation</strong>) and the current task (key, title, status, milestone, branch, worktree with Copy, <strong>Open worktree diff</strong>)</td>
+<td><code>currentAgent</code>, <code>currentTask</code>, <code>errors[currentAgent]</code></td>
+<td>no agent and no task: “No agent run and no task in progress.”</td>
+</tr>
+<tr>
+<td><strong>Needs you</strong></td>
+<td>Pending patches grouped by task (<strong>Review</strong>, <strong>Apply</strong>), proposed tags and tasks in review as counted, expandable rows linking to <code>/tags</code> and <code>/tasks</code>. Subtitle “N to review”</td>
+<td><code>toReview.patches</code>, <code>reviewQueue</code></td>
+<td>all three counts are zero: “Nothing waiting for review.”</td>
+</tr>
+<tr>
+<td><strong>Next</strong></td>
+<td>The next todo task, its labels, excerpt, “N more todo”, <strong>Start work</strong> (primary when nothing is in progress), <strong>Open in board</strong></td>
+<td><code>nextTask</code></td>
+<td>no todo task: “Nothing in todo.” with a <strong>New task</strong> link</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A folded block is one dashed row (title, sentence, optional action), not a panel. The <code>#now-to-review</code>
+anchor stays on Needs you, folded or not, so the “waiting on you” pill still scrolls to it.</li>
+<li>The source error for <code>currentAgent</code> keeps the Working panel open with the message and <strong>Retry</strong>.</li>
+<li>No “not available yet” line is rendered. <code>currentTask.changedFiles</code>, <code>currentTask.lastCheckpoint</code>,
+<code>toReview.checks</code> and orphaned tags stay out of the page until the server serves them.</li>
+<li>Left out of Home: model health (it stays on Structure, which reads <code>/api/model/analysis</code>; the
+<code>modelHealth</code> and <code>warnings</code> fields remain in the aggregate for now, unused by Home) and the header links
+to change review and the Tasks board, which duplicate the rail.</li>
+<li>Layout: one column, max width 860 px, at every width; the container-query two-column grid is gone.
+The Home task bar is untouched here (removed by #173).</li>
+<li>Pure logic: <code>pages/now/model.ts</code> (<code>workingEmpty</code>, <code>needsYouEmpty</code>, <code>needsYouCount</code>) with tests.</li>
+</ul>
+<p>The six-card description below is kept as the history of the data each block draws on. Sections 1 and 2 are
+merged into Working, 4 and 5 into Needs you, 3 is Next, 6 (Model health) left Home.</p>
 <h2 id="section-order-and-cards">Section order and cards</h2>
 <p>Desktop (≥ 1180 px content): two columns. Left = <strong>Now</strong> (1, 2, 4), right = <strong>Next</strong> (3, 5, 6).
 Narrow (&lt; 1180 px content, or 375 px phone): one column in the numeric order 1 → 6.</p>

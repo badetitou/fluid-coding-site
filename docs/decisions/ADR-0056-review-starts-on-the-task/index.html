@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ADR-0056 — Review starts on the task; the branch menu is a second path · fluid-coding</title><meta name="description" content="- Status: accepted"><meta property="og:title" content="ADR-0056 — Review starts on the task; the branch menu is a second path · fluid-coding"><meta property="og:description" content="- Status: accepted"><link rel="icon" type="image/svg+xml" href="/fluid-coding-site/demo/logo.svg"><link rel="stylesheet" href="/fluid-coding-site/_astro/SiteLayout.DBjjiOAW.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner"><a class="brand" href="/fluid-coding-site/"><img src="/fluid-coding-site/demo/logo.svg" alt="" width="30" height="30"><span>fluid-coding</span></a><nav class="nav-links" aria-label="Main navigation"><a class="nav-link" href="/fluid-coding-site/">Overview</a><a class="nav-link" href="/fluid-coding-site/#how-it-works">How it works</a><a class="nav-link" href="/fluid-coding-site/#faq">FAQ</a><a class="nav-link nav-download" href="/fluid-coding-site/#download">Download</a></nav></div></header><main id="main" class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/fluid-coding-site/docs/">Docs</a> <span aria-hidden="true">/</span> ADR-0056 — Review starts on the task; the branch menu is a second path</nav><article class="prose"><h1 id="adr-0056--review-starts-on-the-task-the-branch-menu-is-a-second-path">ADR-0056 — Review starts on the task; the branch menu is a second path</h1>
+<ul>
+<li>Status: accepted</li>
+<li>Date: 2026-12-01</li>
+<li>Deciders: Benoit (to validate)</li>
+<li>Amends: ADR-0043 (where the review scope is set and shown)</li>
+</ul>
+<h2 id="context">Context</h2>
+<p>ADR-0043 made the review target one server-side switch, set from a topbar selector. Review had eight
+entry points and four verbs, and the selector looked like a branch label: nobody learned that it changes
+what every page shows. Home links appended <code>?patch=</code> and <code>?worktree=</code> that no page read.</p>
+<h2 id="decision">Decision</h2>
+<ul>
+<li><strong>Set on the task.</strong> One verb, <strong>Review</strong>, on the Board card, the task detail, the Home “Review queue”
+and “Current task” cards, and the Home patch rows. Each opens <code>/review/changes?task=&lt;key&gt;</code> (the current
+task card uses <code>?worktree=</code>). Dropping a card on the Review column does the same.</li>
+<li><strong>One link mechanism.</strong> The Review page reads <code>?task=</code>, <code>?branch=</code> or <code>?worktree=</code>, resolves it against
+<code>GET /api/review</code> options (task key, branch name or worktree path), sets the target with
+<code>POST /api/review</code>, reloads the workspace, then removes the parameter from the URL (replace), so a refresh
+does not re-apply it. A request that matches nothing shows a message in the bar and changes nothing.
+<code>?patch=</code> is gone: a patch has no review target of its own; its row links to its task.</li>
+<li><strong>Shown on the page.</strong> The Review page starts with a bar: “Reviewing #14 Title” (or “Reviewing branch X”,
+or “Reviewing the main checkout”) and <strong>Back</strong>. Back returns the views to the main checkout and goes to
+the previous page (the Board when the page was opened directly). The tabs replace history entries, so
+one Back leaves Review.</li>
+<li><strong>Topbar.</strong> The selector becomes the menu <strong>Review a branch</strong> (same list, same delete). Picking an entry
+sets the target and opens Review. While a target is set the trigger reads “Reviewing <branch>” on
+every page, so the scope stays visible outside Review too.</li>
+<li><strong>Still global server state.</strong> The target stays in server memory (ADR-0043): the workspace snapshot
+that every page reads is one object, so a per-tab or per-URL scope would need per-request snapshots.
+The URL carries a request to set it, not the scope. Old routes keep redirecting with their query string.</li>
+</ul>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li>Two tabs share one scope; the last Review wins. The bar and the topbar show it, which is the mitigation.</li>
+<li>Forge tasks and tasks without a worktree have no review target; their Review link lands on the bar’s
+“Nothing to review” message.</li>
+<li>Merge and the review comment stay where they are; the decision bar is a separate decision.</li>
+</ul>
+</article><p class="source-note">Source: <a href="https://github.com/badetitou/fluid-coding/blob/main/docs/decisions/ADR-0056-review-starts-on-the-task.md">docs/decisions/ADR-0056-review-starts-on-the-task.md</a>· synced into this static site by <code>scripts/sync-docs.mjs</code></p></main><footer class="site-footer"><div class="container footer-inner"><span>fluid-coding — a local workbench for reviewing agent-written code.</span><nav class="footer-links" aria-label="Footer navigation"><a class="footer-docs" href="/fluid-coding-site/docs/">Documentation</a><a href="https://github.com/badetitou/fluid-coding">GitHub ↗</a></nav></div></footer></body></html>
