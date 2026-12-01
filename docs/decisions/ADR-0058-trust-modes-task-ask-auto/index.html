@@ -30,11 +30,16 @@ edit apply at <code>task</code> is refused (<code>choose ask or auto</code>).</l
 (<code>defaultTrust</code>, a repo’s <code>trust</code>), a setup request, a stored chat session or an API body — fails
 with the typed <code>UnknownTrustMode { value }</code>, whose message names the value and the accepted values
 (<code>unknown trust mode \</code>edit`; accepted values: task, ask, auto`). zod reports the same message.</li>
+<li>Exception (#210): when <code>.fluid-coding/project.json</code> is loaded, an invalid <code>defaultTrust</code> or repo
+<code>trust</code> does not stop the app. The loader ignores it with a <code>tracing</code> warning naming the file, the
+field and the value, and uses <code>task</code> — the most restrictive mode, never a wider inherited default.
+Legacy values are still not mapped to their new equivalents.</li>
 </ol>
 <h2 id="consequences">Consequences</h2>
 <ul>
-<li>A project or stored session written before this change no longer loads until its trust value is
-edited by hand; that is deliberate (no silent fallback). Migration tooling is out of scope (#201).</li>
+<li>A stored session or API body with a legacy value is still refused. A project file with one loads at
+<code>task</code> with a warning (decision 5); the user raises it again by hand. Migration tooling is out of
+scope (#201).</li>
 <li>The browser’s saved chat-mode preference is not repository state: an unknown stored value still
 falls back to <code>auto</code> there.</li>
 <li>The dock’s mode selector shows the new values; its redesign is a separate issue.</li>
