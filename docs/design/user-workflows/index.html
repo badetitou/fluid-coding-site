@@ -1,0 +1,1041 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>User workflows and first-pages audit · fluid-coding</title><meta name="description" content="Status: input for the designer (A/B mockups). Nothing here is implemented. Source: decisions up to ADR-0053,"><meta property="og:title" content="User workflows and first-pages audit · fluid-coding"><meta property="og:description" content="Status: input for the designer (A/B mockups). Nothing here is implemented. Source: decisions up to ADR-0053,"><link rel="icon" type="image/svg+xml" href="/fluid-coding-site/demo/logo.svg"><link rel="stylesheet" href="/fluid-coding-site/_astro/SiteLayout.DBjjiOAW.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner"><a class="brand" href="/fluid-coding-site/"><img src="/fluid-coding-site/demo/logo.svg" alt="" width="30" height="30"><span>fluid-coding</span></a><nav class="nav-links" aria-label="Main navigation"><a class="nav-link" href="/fluid-coding-site/">Overview</a><a class="nav-link" href="/fluid-coding-site/#how-it-works">How it works</a><a class="nav-link" href="/fluid-coding-site/#faq">FAQ</a><a class="nav-link nav-download" href="/fluid-coding-site/#download">Download</a></nav></div></header><main id="main" class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/fluid-coding-site/docs/">Docs</a> <span aria-hidden="true">/</span> User workflows and first-pages audit</nav><article class="prose"><h1 id="user-workflows-and-first-pages-audit">User workflows and first-pages audit</h1>
+<p>Status: input for the designer (A/B mockups). Nothing here is implemented. Source: decisions up to ADR-0053,
+<code>STATUS.md</code>, <code>docs/workflow.md</code>, <code>docs/design/*</code> and a read of <code>apps/web/src</code> on 2026-11-30 (branch
+<code>claude/fluid-ux-accessibility</code>). The owner’s complaint: fluid is good but hard to approach.</p>
+<p>Citations are <code>path:line</code> relative to <code>apps/web/src/</code> unless they start with <code>docs/</code>. “Not verified” marks
+anything read in code or docs but not run.</p>
+<h2 id="0-the-product-in-one-paragraph">0. The product in one paragraph</h2>
+<p>A project is a local multi-repo workspace (ADR-0014). The user describes a goal in chat; the Fluid Agent
+proposes an issue (ADR-0035, 0045, 0051); the issue lands on a board (local or forge, ADR-0023); “Start work”
+runs an agent in an isolated git worktree (ADR-0029, 0040); the finished task is In Review; the user inspects
+the worktree through the same pages (Structure, Changes, session analysis; ADR-0043, 0028) and merges or
+opens a PR (ADR-0016). Target loop: <code>docs/workflow.md</code>. Shell: topbar, rail, page, agent dock, status bar
+(<code>layout/Shell.tsx:30-52</code>).</p>
+<h2 id="1-the-four-workflows">1. The four workflows</h2>
+<p>Legend for friction tags: HIDDEN (entry point is hard to find), DUP (several entry points), JARGON, WRONG
+PLACE, CHOICES (too many choices at once), DEAD (control or flow that leads nowhere).</p>
+<h3 id="w1-i-open-a-project-first-run-and-every-day">W1. I open a project (first run and every day)</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#F97583">flowchart</span><span style="color:#B392F0"> TD</span></span>
+<span class="line"><span style="color:#FFAB70">    L</span><span style="color:#F97583">([</span><span style="color:#9ECBFF">Launch app</span><span style="color:#F97583">])</span><span style="color:#F97583"> --&gt;</span><span style="color:#FFAB70"> G</span><span style="color:#F97583">{</span><span style="color:#9ECBFF">FirstRunGate</span><span style="color:#F97583">}</span></span>
+<span class="line"><span style="color:#FFAB70">    G </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">no project, launch dir known</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> S</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">/setup: one field/</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    G </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">projects exist, none chosen</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> W</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">/welcome: recent projects/</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    G </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">project active</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> H</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">/ Home </span><span style="color:#E1E4E8">= </span><span style="color:#9ECBFF">Now /</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    S </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Create project</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> R</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">full reload</span><span style="color:#F97583">]</span><span style="color:#F97583"> --&gt;</span><span style="color:#FFAB70"> H</span></span>
+<span class="line"><span style="color:#FFAB70">    W </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Open</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> H</span></span>
+<span class="line"><span style="color:#FFAB70">    W </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Create a new project</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> S</span></span>
+<span class="line"><span style="color:#FFAB70">    H </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">topbar switcher</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> P</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Switch project</span><span style="color:#F97583">]</span><span style="color:#F97583"> --&gt;</span><span style="color:#FFAB70"> H</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Intent</th>
+<th>Where today</th>
+<th>What the user sees</th>
+<th>Decision</th>
+<th>ADR</th>
+<th>Friction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>App decides the first screen</td>
+<td>“Just open my work”</td>
+<td><code>app/FirstRunGate.tsx:32-41</code>; <code>app/firstRun.ts</code></td>
+<td>“Opening fluid-coding…” then a redirect to <code>/welcome</code>, <code>/setup</code> or <code>/</code></td>
+<td>none</td>
+<td>0015, 0014</td>
+<td>Three possible landings with no shared frame.</td>
+</tr>
+<tr>
+<td>1.2a</td>
+<td>Welcome (macOS, no explicit workspace)</td>
+<td>Pick a recent project</td>
+<td><code>/welcome</code>, <code>pages/WelcomePage.tsx:29-70</code></td>
+<td>“Welcome back”, primary “Create a new project”, “Recent projects” + count, one “Open” row per project</td>
+<td>Open one or create</td>
+<td>0014</td>
+<td>JARGON/DEAD: title “Welcome back” is shown even with zero projects (<code>:33</code>, <code>:45</code> says “No recent project yet”). Primary button is “create” even when recent projects exist. No Settings, no dock here (good).</td>
+</tr>
+<tr>
+<td>1.2b</td>
+<td>First-run setup</td>
+<td>Connect this folder</td>
+<td><code>/setup</code>, <code>pages/SetupPage.tsx:104-168</code></td>
+<td>Header “Create a project”; field “Project folder or GitHub URL” pre-filled with the launch dir (<code>:86-92</code>); “Found” card; collapsed “Details”; “Create project”</td>
+<td>Confirm the folder; optionally open Details</td>
+<td>0015, <code>docs/design/project-create-one-field.md</code></td>
+<td>WRONG PLACE: <code>/setup</code> renders inside the full Shell (<code>App.tsx:46-60</code>): rail with 8 items, dock open with a second chat, status bar, all useless before a project exists. JARGON: button note and success text say “opens the map” (<code>components/setup/ApplyBar.tsx:22</code>, <code>SetupPage.tsx:157</code>) but the landing page is Home/Now (<code>:97</code>); “map” no longer names a page (Structure). Helper text mentions “a remote Pharo URL” (<code>FolderField.tsx:92</code>) to every user.</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Setup details (optional)</td>
+<td>Fix name, plugins, permissions</td>
+<td><code>components/setup/SetupDetails.tsx:10-16</code>, <code>DetailsReview.tsx</code>, <code>ChatForm.tsx:12</code>, <code>PermissionConsent.tsx:12</code></td>
+<td>Collapsed by default; inside: name, “Plugins and reasons”, “Refine by chat”, “Extra permissions”</td>
+<td>Usually none</td>
+<td>0015</td>
+<td>Hidden until needed: right. “Refine by chat” is a second chat surface (3rd after Home bar and dock).</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Land on Home</td>
+<td>“What is going on?”</td>
+<td><code>/</code>, <code>pages/NowPage.tsx:129-153</code></td>
+<td>Title (“Pick the next task” or the current task), 2 header links, task bar, 6 numbered cards</td>
+<td>Pick something to do</td>
+<td>0035, <code>docs/design/home-now.md</code></td>
+<td>See audit 2.1: eight blocks, three “not available yet” lines, no single call to action.</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>Daily: reopen</td>
+<td>“Continue where I stopped”</td>
+<td>Same landing; project name in topbar <code>layout/ProjectSwitcher.tsx:37-47</code></td>
+<td>Home with last data</td>
+<td>Resume the current task or start next</td>
+<td>0014</td>
+<td>Nothing says “continue”: Current agent and Current task are cards 1 and 2 but are empty-state text when nothing runs (<code>CurrentAgentCard.tsx:43-54</code>, <code>CurrentTaskCard.tsx:43-46</code>).</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>Switch project</td>
+<td>“Work on another project”</td>
+<td>Topbar <code>&lt;details&gt;</code> <code>ProjectSwitcher.tsx:38-76</code></td>
+<td>Owner/name chevron; menu “Projects”, rows with path, “Current”; “Create a new project”</td>
+<td>Pick one</td>
+<td>0014</td>
+<td>The switcher doubles as the only “add project” entry on desktop; Welcome is the other (DUP). Switching reloads the whole workspace (<code>:30</code>).</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>Reconfigure</td>
+<td>“Add a repo / change plugins”</td>
+<td>Status bar panel link <code>layout/StatusBarView.tsx:77-79</code>; Settings &gt; Project</td>
+<td>Link “Reconfigure this project” inside a facts popover</td>
+<td>Rare</td>
+<td>0015, <code>docs/setup.md</code></td>
+<td>HIDDEN: lives under a “service ok” dot labelled “Show the facts reported by fluid-server” (<code>:41</code>). <code>docs/setup.md</code> calls it a “quiet shell footer link”.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="w2-i-ask-a-question--describe-a-goal-chat-proposed-issue-board">W2. I ask a question / describe a goal (chat, proposed issue, board)</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#F97583">flowchart</span><span style="color:#B392F0"> TD</span></span>
+<span class="line"><span style="color:#FFAB70">    A</span><span style="color:#F97583">([</span><span style="color:#9ECBFF">I have a goal</span><span style="color:#F97583">])</span><span style="color:#F97583"> --&gt;</span><span style="color:#FFAB70"> B</span><span style="color:#F97583">{</span><span style="color:#9ECBFF">Where do I type?</span><span style="color:#F97583">}</span></span>
+<span class="line"><span style="color:#FFAB70">    B </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Home task bar</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> C</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Intake run, streamed</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    B </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Board: New issue &gt; Explain with the agent</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> C</span></span>
+<span class="line"><span style="color:#FFAB70">    B </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Dock composer</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> D</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Coding run: Ask / Edit / Review</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    C </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">agent asks</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> Q</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Question card</span><span style="color:#F97583">]</span><span style="color:#F97583"> --&gt;</span><span style="color:#FFAB70"> C</span></span>
+<span class="line"><span style="color:#FFAB70">    C </span><span style="color:#F97583">--&gt;</span><span style="color:#FFAB70"> E</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Draft card or set: Create task / Discard</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    E </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Create</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> F</span><span style="color:#F97583">[(</span><span style="color:#9ECBFF">Board: Todo, local or forge</span><span style="color:#F97583">)]</span></span>
+<span class="line"><span style="color:#FFAB70">    D </span><span style="color:#F97583">--&gt;</span><span style="color:#FFAB70"> G</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Answer in dock, may propose patches</span><span style="color:#F97583">]</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Intent</th>
+<th>Where today</th>
+<th>What the user sees</th>
+<th>Decision</th>
+<th>ADR</th>
+<th>Friction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Find the place to type</td>
+<td>“Tell it what I want”</td>
+<td>Home task bar <code>components/now/TaskComposer.tsx:59-98</code>; dock composer <code>components/agent/AgentRunForm.tsx:41-52</code>; Board form <code>components/TaskCreateForm.tsx:23-107</code></td>
+<td>Home: “Describe a task for this project…”. Dock: “Ask about the codebase, fix an issue, or review your changes…”. Board: “New issue” panel with “Outcome”, “Target”, “Body” and a button “Explain with the agent”</td>
+<td>Choose which of three inputs to use</td>
+<td>0035, 0038</td>
+<td>DUP + WRONG PLACE: three chat entries; Home and dock are visually the same field (<code>ChatField</code>, ADR-0038) but do different things (intake proposes an issue, dock runs an agent). Both are visible at once on Home at &gt;900 px because the dock starts open (<code>layout/Shell.tsx:15</code>, <code>layout/dockSheet.ts:15-17</code>).</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Chat controls</td>
+<td>“Just send it”</td>
+<td><code>components/agent/AgentControls.tsx:59-122</code>; <code>ChatField.tsx:45-81</code></td>
+<td>Per field: textarea, mode select (propose/edit/auto), provider select, model select, context chip with a file count, gear popover, send. Dock adds an attach path input and “Attach” button (<code>AttachControl.tsx:33-45</code>)</td>
+<td>None needed, but 6 to 9 controls are shown</td>
+<td>0038, 0007</td>
+<td>CHOICES + JARGON: on Home the mode select and context chip are disabled with a title as the only explanation (<code>AgentControls.tsx:65-67</code>, <code>:101-102</code>); “propose/edit/auto” is unexplained; the context chip shows a bare number.</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Send; agent works</td>
+<td>“Wait for a proposal”</td>
+<td>Home: <code>pages/now/useTaskComposer</code>, <code>NowPage.tsx:38-51</code>, <code>components/now/NowChat.tsx:31-65</code></td>
+<td>The cards fade out, the page becomes a chat titled “New task chat”, bubbles “You” / “Fluid Agent · <provider>”, live activity</td>
+<td>Wait or stop</td>
+<td>0045</td>
+<td>The whole Home layout changes on first send and a “← Back to Now” button appears (<code>NowHeader.tsx:17-21</code>). Context swap is large for a one-line question.</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Agent asks questions</td>
+<td>“Answer briefly”</td>
+<td><code>components/agent/IntakeQuestionCard.tsx</code>; <code>NowChat.tsx:50-55</code>; <code>TaskComposer.tsx:78-81</code></td>
+<td>Graphical question card; the composer status says “Answer the questions below” (<code>TaskComposer.tsx:88</code>)</td>
+<td>Answer</td>
+<td>0051</td>
+<td>Same questions render in two places (bar and chat), depending on the mode.</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>Review the proposal</td>
+<td>“Is this the issue I meant?”</td>
+<td><code>components/now/ProposalCard.tsx</code>, <code>TaskDraftCard.tsx:22-50</code>, <code>TaskSetCard</code></td>
+<td>Title, body lines, sub-tasks, “Target: connected forge, else local board”, “Discard”, “Create task” (set: “Create issues”)</td>
+<td>Create or discard</td>
+<td>0035, 0023, #99</td>
+<td>JARGON: the user does not choose “Target”; it is a sentence that only says where it will go. Button says “Create task” while the board says “issue” (2.7).</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>Created</td>
+<td>“See it on the board”</td>
+<td>Notice with link, <code>TaskComposer.tsx:60-64</code></td>
+<td>“Created local:14 in the local board.” + “Open the board”</td>
+<td>Follow the link</td>
+<td>0023</td>
+<td>Key “local:14” vs card “#14” on the board (<code>TaskCard.tsx:68</code>); the source mark is a glyph with a <code>title</code> only.</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>Board path (manual)</td>
+<td>“I know exactly what I want”</td>
+<td><code>/tasks</code> header button “New issue” <code>pages/TasksPage.tsx:70-72</code></td>
+<td>Form (above) and its own agent chat “Explain with the agent”</td>
+<td>Fill or delegate</td>
+<td>0035</td>
+<td>DUP: second implementation of intake, a smaller chat (<code>TaskIntakeChat.tsx</code>) that fills the form; a set is refused and sends the user to Home (<code>docs/design/home-task-composer.md</code>, “The Board takes one issue”).</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>Ask a plain question (no issue)</td>
+<td>“How does X work?”</td>
+<td>Dock composer; welcome copy “What are we building?” (<code>components/agent/ChatWelcome.tsx:7</code>)</td>
+<td>Answer streams in the Chat tab</td>
+<td>None</td>
+<td>0041, 0024</td>
+<td>HIDDEN/WRONG PLACE: nothing on Home says that questions belong in the dock; Home’s bar only proposes issues (<code>TaskComposer.tsx:96</code>). A user who types a question into Home gets an issue proposal.</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td>Attach context</td>
+<td>“Look at this file”</td>
+<td><code>AttachControl.tsx:34-45</code></td>
+<td>Input “Attach: paste an absolute file path”</td>
+<td>Paste a path</td>
+<td>0049-attachments</td>
+<td>CHOICES: always shown under the prompt; browsers hide paths, so the user must know one.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="w3-it-gets-worked-start-work-autowork-agent-questions-streaming-failure">W3. It gets worked (start work, autowork, agent questions, streaming, failure)</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#F97583">flowchart</span><span style="color:#B392F0"> TD</span></span>
+<span class="line"><span style="color:#FFAB70">    T</span><span style="color:#F97583">[(</span><span style="color:#9ECBFF">Todo</span><span style="color:#F97583">)]</span><span style="color:#F97583"> --&gt;|</span><span style="color:#9ECBFF">Start work</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> P</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Worktree + agent run</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    T </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Set autowork</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> Q</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Autowork queue: next when no agent runs</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    Q </span><span style="color:#F97583">--&gt;</span><span style="color:#FFAB70"> P</span></span>
+<span class="line"><span style="color:#FFAB70">    P </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">dock opens, streams</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> S</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Tool calls, text</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    S </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">agent asks</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> A</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Question card in dock</span><span style="color:#F97583">]</span><span style="color:#F97583"> --&gt;</span><span style="color:#FFAB70"> S</span></span>
+<span class="line"><span style="color:#FFAB70">    S </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">answer settles</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> R</span><span style="color:#F97583">[(</span><span style="color:#9ECBFF">In Review</span><span style="color:#F97583">)]</span></span>
+<span class="line"><span style="color:#FFAB70">    S </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">failure</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> F</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Error in dock, task stays In Progress</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    R </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">comment</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> P</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Intent</th>
+<th>Where today</th>
+<th>What the user sees</th>
+<th>Decision</th>
+<th>ADR</th>
+<th>Friction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Choose what to start</td>
+<td>“Do this one next”</td>
+<td>Home “Next task” <code>components/now/NextTaskCard.tsx:48-81</code>; Board card arrow <code>components/TaskCardButtons.tsx:67-77</code>; Board detail “Start work” <code>components/TaskDetailActions.tsx:45-52</code>; drag to In Progress <code>components/TaskBoard.tsx:42-64</code></td>
+<td>Home: key, title, labels, excerpt, “N more todo”, “Start work”, “Open in board”. Board: no “Start work” on the card, only an icon arrow labelled “Move from Todo and run its action”</td>
+<td>Which task, via which entry</td>
+<td>0029, #98</td>
+<td>DUP (4 entry points) and HIDDEN: the explicit “Start work” button exists only in the detail panel (needs a card selected) and on Home; the card shows an icon-only arrow whose verb is in an aria-label. The Home card picks the next task for the user: first todo by milestone then number (<code>docs/design/home-now.md</code>, <code>nextTask</code>); no priority.</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Autowork</td>
+<td>“Let it run the queue”</td>
+<td><code>TaskDetailActions.tsx:36-44</code></td>
+<td>Button “Set autowork” / “Autowork on”; todo cards get a tiny “auto” tag (<code>TaskCard.tsx:69</code>)</td>
+<td>Toggle per task</td>
+<td><code>docs/workflow.md</code> (autowork is global, one slot)</td>
+<td>HIDDEN + JARGON: only in the detail panel; the global one-agent-slot rule is in a tooltip (<code>:41</code>). No place shows the queue or that autowork is picking the next task. Not determined: whether Home shows autowork activity.</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Run starts</td>
+<td>“Watch it begin”</td>
+<td><code>hooks/useTasksBoard.ts:121-145</code>; <code>layout/Shell.tsx:18-28</code>; <code>components/AgentDock.tsx:46-75</code></td>
+<td>Board notice “Agent run started on <branch> in an isolated worktree (branch created).” and the dock opens on the Chat tab with the recorded conversation</td>
+<td>None</td>
+<td>0029</td>
+<td>If the dock was closed on a narrow screen it opens as a sheet that covers the board (<code>docs/design/workflow-board.md</code> section 1). Notice and dock both announce the same event.</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Streaming</td>
+<td>“Is it doing something?”</td>
+<td><code>components/agent/AgentActivity.tsx</code>, <code>ToolCalls.tsx</code>; dock header status <code>AgentDock.tsx:43</code></td>
+<td>Collapsible tool calls, streamed text, header “Working · <provider>”</td>
+<td>Stop if wrong</td>
+<td>0041, 0042</td>
+<td>The status words “Working / Ready / Setup needed” live only in the dock; Home’s Current agent card shows `running</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Agent asks a question</td>
+<td>“Answer so it can continue”</td>
+<td><code>components/agent/ToolCalls.tsx:18,44</code>; <code>QuestionCard.tsx:35-46</code></td>
+<td>Card “The agent asks a question” under the running call, “Submit answer”</td>
+<td>Answer</td>
+<td>0044</td>
+<td>WRONG PLACE: the question appears only in the dock, nothing on Home or the Board says “an agent is waiting for you”. Works for opencode runs only; Claude Code runs cannot be answered (ADR-0044 consequence 6).</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Run fails</td>
+<td>“What went wrong, what now?”</td>
+<td><code>AgentDock.tsx:95</code> (<code>state.error</code>); ADR-0043: failed runs leave the task In Progress</td>
+<td>A red line at the top of the dock; the board card is unchanged</td>
+<td>Retry or inspect</td>
+<td>0043, 0047</td>
+<td>DEAD: no Retry on the card; the failure is invisible from Home and Board unless the dock is open. Provider-missing errors point to Settings only through text.</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>Run settles</td>
+<td>“It is ready for me”</td>
+<td>Local task moves to In Review automatically (ADR-0043); dock shows “N proposed change(s)” and tab badge (<code>AgentDock.tsx:105-111</code>)</td>
+<td>Card in the In Review column; Home “Review queue” count; rail Changes badge</td>
+<td>Go review</td>
+<td>0043</td>
+<td>No notification besides counters. Two meanings of “Changes” (dock tab, rail page) and of “review” (see section 3).</td>
+</tr>
+<tr>
+<td>3.8</td>
+<td>Comment back</td>
+<td>“Not quite, fix X”</td>
+<td><code>components/TaskReviewComment.tsx:22-34</code> inside the detail panel; <code>lib/taskComment.ts:7-9</code></td>
+<td>Label “Review comment”, placeholder “Ask for a change. The agent runs again in this worktree and the task goes back to In Progress.”, “Send to agent”</td>
+<td>Write</td>
+<td><code>docs/workflow.md</code> step 5.1</td>
+<td>WRONG PLACE: lives on the Board detail, not next to the diff in Changes. Local tasks only.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="w4-i-review-it-scope-changes-structure-analysis-comment-merge-or-pr">W4. I review it (scope, Changes, Structure, analysis, comment, merge or PR)</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#F97583">flowchart</span><span style="color:#B392F0"> TD</span></span>
+<span class="line"><span style="color:#FFAB70">    R</span><span style="color:#F97583">[(</span><span style="color:#9ECBFF">In Review card</span><span style="color:#F97583">)]</span><span style="color:#F97583"> --&gt;|</span><span style="color:#9ECBFF">Review</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> C</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">/changes: scoped to the task worktree/</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    R </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Analyse run</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> A</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">/analysis: that task's conversation/</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    TB</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Topbar review selector</span><span style="color:#F97583">]</span><span style="color:#F97583"> --&gt;|</span><span style="color:#9ECBFF">pick branch/worktree</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> C</span></span>
+<span class="line"><span style="color:#FFAB70">    C </span><span style="color:#F97583">--&gt;</span><span style="color:#FFAB70"> S</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">/structure: matrix, inspector, Analysis/</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    C </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">need changes</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> M</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Board detail: Review comment</span><span style="color:#F97583">]</span><span style="color:#F97583"> --&gt;</span><span style="color:#FFAB70"> W3</span><span style="color:#F97583">[(</span><span style="color:#9ECBFF">In Progress</span><span style="color:#F97583">)]</span></span>
+<span class="line"><span style="color:#FFAB70">    C </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">OK, local</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> MG</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Card: Merge and close</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    C </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">OK, forge</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> PR</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Open pull request on the forge</span><span style="color:#F97583">]</span></span>
+<span class="line"><span style="color:#FFAB70">    MG </span><span style="color:#F97583">--&gt;</span><span style="color:#FFAB70"> D</span><span style="color:#F97583">[(</span><span style="color:#9ECBFF">Done</span><span style="color:#F97583">)]</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Intent</th>
+<th>Where today</th>
+<th>What the user sees</th>
+<th>Decision</th>
+<th>ADR</th>
+<th>Friction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>Start the review</td>
+<td>“Look at what the agent did”</td>
+<td>(a) Board card “Review” <code>TaskCardButtons.tsx:39-47</code>; (b) detail “Review changes” <code>TaskDetailActions.tsx:53-62</code>; (c) topbar selector <code>layout/ReviewSelector.tsx:73-95</code>; (d) Home “Review” per patch <code>components/now/ReviewCard.tsx:35-40</code>; (e) Home “Open worktree diff” <code>components/now/CurrentTaskCard.tsx:78</code>; (f) Home “Review queue &gt; Review” (<code>ReviewQueueCard.tsx:45</code>); (g) drop on the Review column (<code>docs/workflow.md</code>, STATUS #98); (h) Settings &gt; Agents session title link <code>components/SessionList.tsx:55</code></td>
+<td>Seven to eight ways in</td>
+<td>Which one</td>
+<td>0043, #98</td>
+<td>DUP, DEAD and JARGON. (d) and (e) append <code>?patch=</code> / <code>?worktree=</code> (<code>pages/now/model.ts:97-99</code>) but no page reads them: <code>ChangesPage</code> has no search-param code and only <code>SessionAnalysisPage</code> calls <code>useSearchParams</code> (grep, not run). (f) goes to <code>/tasks</code>, not to a review. Four verbs for one act: “Review”, “Review changes”, “Open change review” (<code>NowHeader.tsx:29</code>), “Open full review” (<code>ChangeBriefPanel.tsx:77</code>).</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>Set the scope</td>
+<td>“Show me that branch, not main”</td>
+<td><code>ReviewSelector.tsx:73-95</code>, <code>ReviewOptions.tsx:23-28</code>; <code>layout/reviewModel.ts:21-28</code></td>
+<td>A branch pill with the current branch, a “review” badge when scoped; menu title “Compare a branch”, groups “Main checkout”, “Task worktrees”, “Worktrees”, “Branches”, each with “+N ahead” and a “Delete” button</td>
+<td>Pick; later switch back</td>
+<td>0043, 0049</td>
+<td>HIDDEN + JARGON: the pill looks like a branch label, not a mode switch; the only whole-app state change (“every page now shows a different checkout”) is a small badge. Hidden entirely when there are no options (<code>:50</code>). Delete branch sits in the same menu as the selection (CHOICES, risk). The design asked for a teal bar when scoped (<code>docs/design/workflow-board.md</code> section 3); not verified in code.</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>Read the change</td>
+<td>“What changed?”</td>
+<td><code>/changes</code>, <code>pages/ChangesPage.tsx:32-127</code></td>
+<td>Header pills (“N files”, “+a”, “-d”); Files panel with List/Tree toggle, base/head footer; diff; “Change brief” column with intent, risk, changed/impacted cells, tag counts, checks</td>
+<td>Select files, read</td>
+<td>0007, 0049-changes-tree</td>
+<td>CHOICES: three columns and a header strip repeat counts (file count appears 3 times). DEAD: <code>showActions</code> renders “Apply patch”, “Revert” and “Ask agent”, all permanently disabled with “Read-only prototype” titles (<code>ChangesPage.tsx:123</code>, <code>components/brief/BriefActions.tsx:4-27</code>). The page has no comment box, merge or PR control.</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Understand the shape</td>
+<td>“What does this touch?”</td>
+<td><code>/structure</code>, <code>pages/StructurePage.tsx:36-125</code>; <code>components/AnalysisSection.tsx:9-46</code></td>
+<td>Title “The shape of the change”, Matrix/Table toggle, “Structure matrix” with 2 pills, legend, cell inspector, collapsed “Analysis” panel</td>
+<td>Select a cell; open Analysis</td>
+<td>0002, 0033, 0039</td>
+<td>JARGON: “cells”, “symbols”, “d1/d2”, “generation” (<code>:110</code>) and a footer “click a cell to open /code” (a route path as UI text, <code>:111</code>). Analysis (signed delta, cycles) is collapsed under the matrix; Home’s “Model health” card shows similar counts (DUP).</td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>Inspect the run</td>
+<td>“How did the agent get there?”</td>
+<td>Board “Analyse run” <code>TaskDetailActions.tsx:63-70</code>; <code>SessionList</code> “Analyser” <code>SessionList.tsx:59-64</code>; <code>/analysis</code> <code>pages/SessionAnalysisPage.tsx</code></td>
+<td>Canvas “Where the run went”: tree of turns, tool batches, sub-agents, inspector</td>
+<td>Select a node</td>
+<td>0027, 0028, 0046, 0048</td>
+<td>HIDDEN: not in the rail (ADR-0028). JARGON: “Analyser” is French inside an English UI (<code>SessionList.tsx:63</code>); “Analyse run” vs “Where the run went”.</td>
+</tr>
+<tr>
+<td>4.6</td>
+<td>Send feedback</td>
+<td>“Change this”</td>
+<td>See 3.8</td>
+<td>Review comment in the Board detail</td>
+<td>Write</td>
+<td><code>docs/workflow.md</code> 5.1</td>
+<td>WRONG PLACE (diff and comment are on different pages). Inline diff comments are out of scope per <code>docs/workflow.md</code>.</td>
+</tr>
+<tr>
+<td>4.7</td>
+<td>Integrate</td>
+<td>“Ship it”</td>
+<td>Local: card icon button “Merge and close” <code>TaskCardButtons.tsx:49-66</code>, or drop on Done (STATUS #98). Forge: link “Open pull request” <code>components/TaskDetail.tsx:69-73</code>, PR list <code>TaskPullRequests</code></td>
+<td>Local: an icon-only button with a branch-merge glyph. Forge: a link to the forge</td>
+<td>Merge or open PR</td>
+<td>0016, 0050</td>
+<td>HIDDEN + DEAD END: merge is icon-only and only on the card; the Changes page, where the decision is made, offers nothing. <code>docs/workflow.md</code> step 6 says merge “Not started” while STATUS lists it as done (#98): the two documents disagree. After merging, whether the review scope returns to main is not determined.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-first-pages-audit">2. First-pages audit</h2>
+<p>Counting rules: a block is a visually separate panel, strip, form or popover trigger visible on first view with
+default data and no interaction. A control is anything focusable. Counts are from the code listed in section 1;
+shell counts are repeated on every route.</p>
+<h3 id="21-home--now--pagesnowpagetsx">2.1 Home / Now (<code>/</code>, <code>pages/NowPage.tsx</code>)</h3>
+<p>Blocks on first view, loaded, idle: <strong>8</strong> (header, task bar, 6 cards), plus 0 to n parked chat cards under the
+bar (<code>NowPage.tsx:72</code>). About <strong>21 controls</strong> in the page body, 4 to 8 more per parked chat. Numbered markers
+1 to 6 on the cards (<code>CurrentAgentCard.tsx:21</code>, <code>NowGrid.tsx:3-5</code>) show the spec’s order, which is invisible to
+the user in two columns.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Block / control (file:line)</th>
+<th>Needed by</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>Title “Pick the next task” or current task (<code>NowPage.tsx:55-64</code>)</td>
+<td>W1.4</td>
+<td>keep</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>Link “Open change review” (<code>NowHeader.tsx:29</code>)</td>
+<td>W4.1</td>
+<td>move to the review entry (see problem 3), or hide until a task is in review</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Link “Tasks board” (<code>NowHeader.tsx:32</code>)</td>
+<td>nav</td>
+<td>remove: duplicates the rail</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>“Refreshing” spinner (<code>NowHeader.tsx:24</code>)</td>
+<td>none</td>
+<td>keep (transient)</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Task bar: textarea + mode select + provider select + model select + context chip + status chip + gear + send = 8 controls (<code>TaskComposer.tsx:84-97</code>, <code>AgentControls.tsx:62-121</code>)</td>
+<td>W2.1</td>
+<td>keep the textarea and send; hide provider/model/mode/context behind the gear until needed; remove the disabled mode and context chips on Home</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Parked chat cards, each with Open and Archive (<code>NowChatCards*</code>)</td>
+<td>W3 resume</td>
+<td>keep, but only when non-empty (already conditional)</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Card 1 “Current agent”: provider, task, trust, turns, pill, “last activity”, “Open conversation”; empty: “No agent run yet.” + “Open dock” (<code>CurrentAgentCard.tsx:43-101</code>)</td>
+<td>W3.4</td>
+<td>keep when running; hide when no run (empty card adds nothing); drop “Trust” and “Turns”</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Card 2 “Current task”: key, title, pill, Milestone, Branch, Worktree + Copy, two “not available yet” lines, “Open worktree diff” (<code>CurrentTaskCard.tsx:58-81</code>)</td>
+<td>W3, W4.1</td>
+<td>keep when a task is in progress or in review; remove the two “not available yet” lines (<code>:75-76</code>) and Copy; hide when empty</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Card 3 “Next task”: key, title, labels, excerpt, “N more todo”, Start work, “Open in board” (<code>NextTaskCard.tsx</code>)</td>
+<td>W3.1</td>
+<td>keep (primary action when nothing runs)</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Card 4 “To review”: patches with Review + Apply, “checks: main checkout (worktree checks not available yet)” (<code>ReviewCard.tsx:14,90</code>)</td>
+<td>W4.1</td>
+<td>merge with C5 into one “Needs you” block; remove the “not available yet” line; Review links currently ignore <code>?patch=</code></td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Card 5 “Review queue”: proposed tags, tasks in review, two “Review” links, “Queue empty” (<code>ReviewQueueCard.tsx:78-121</code>)</td>
+<td>W4.1</td>
+<td>merge with C4 as above</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Card 6 “Model health” (collapsed): pill with counts, cycles, impacted cells, warnings, “Full analysis” (<code>ModelHealthCard.tsx:56-119</code>)</td>
+<td>W4.4</td>
+<td>move to Structure (it already has Analysis); hide on Home unless warnings exist</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Numeric markers 1 to 6 (<code>now-marker</code>)</td>
+<td>none</td>
+<td>remove</td>
+</tr>
+</tbody>
+</table>
+<p>Visible “not available yet” strings: 3 (<code>CurrentTaskCard.tsx:75-76</code>, <code>ReviewCard.tsx:14</code>). Keep: 4 blocks (H1, B1,
+C2/C3 conditional, merged review). Hide/move: C1 empty state, C6, B1 chips. Remove: H3, M, 3 stub lines.</p>
+<h3 id="22-board--tasks-tasks-pagestaskspagetsx">2.2 Board / Tasks (<code>/tasks</code>, <code>pages/TasksPage.tsx</code>)</h3>
+<p>Blocks on first view: <strong>8</strong> (header, toolbar, forge connect row, 4 columns, detail panel), up to 6 more when
+conditional (refresh status, CI error, warnings, action notice, create form, review error: <code>TasksPage.tsx:103-128</code>).
+About <strong>15 controls above the columns</strong> (header 4, search + 4 source filters, 2 Connect buttons, refresh) and up
+to 7 per card.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Block / control (file:line)</th>
+<th>Needed by</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Title “Board” (rail says “Tasks”) (<code>TasksPage.tsx:57</code>)</td>
+<td>nav</td>
+<td>keep, but rename one of the two</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Pill “N open” (<code>:60</code>)</td>
+<td>none</td>
+<td>remove: the column counts carry it</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Refresh button + status (<code>:61</code>, <code>TaskRefresh.tsx</code>)</td>
+<td>W3</td>
+<td>hide until a forge is connected</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>“Archived” toggle (<code>:62-69</code>)</td>
+<td>rare</td>
+<td>move into a column or filter menu</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>“New issue” (primary) (<code>:70-72</code>)</td>
+<td>W2.7</td>
+<td>keep, but see problem 2 (duplicate of Home bar)</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Search input (<code>:77-84</code>)</td>
+<td>W2/W3</td>
+<td>keep</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Source filter All / Local / GitHub / GitLab (<code>:85-97</code>)</td>
+<td>rare</td>
+<td>hide when only one source has tasks</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>“Connect GitHub” + “Connect GitLab” buttons, always visible (<code>:99-102</code>, <code>GitHubConnect.tsx:90-100</code>)</td>
+<td>one-time setup</td>
+<td>move to Settings &gt; Project, or show only when a repo has a matching remote</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>Columns Todo / In Progress / In Review / Done with counts (<code>TaskBoard.tsx:39-84</code>)</td>
+<td>W3, W4</td>
+<td>keep</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Card: source glyph + “#n”, “auto” tag, CI icon, open-on-forge icon, title, description, label chips, parent chip, progress, expand, then Delete/Archive/Trash, Review, Merge (icon), arrow (<code>TaskCard.tsx:63-120</code>, <code>TaskCardButtons.tsx:24-78</code>)</td>
+<td>W3, W4</td>
+<td>keep title, number, labels, one primary action by column (Start / Review / Merge); move Delete/Archive/Trash into a menu; label the icon-only actions</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>Detail panel (placeholder “Select a card to see its brief and agent handoff”, <code>:155-159</code>)</td>
+<td>W3, W4</td>
+<td>keep as a side panel, but empty placeholder can go</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>Detail content: eyebrow “Task brief · source”, id, context, three chips (branch, commit footer, “n/m criteria”), “Acceptance criteria”, “Agent handoff” Read/Check/Rules, nesting, Chats, PRs, Review comment, PR links, 6 buttons (<code>TaskDetail.tsx:20-76</code>, <code>TaskDetailActions.tsx:24-83</code>)</td>
+<td>W3, W4</td>
+<td>keep brief + actions; collapse “Agent handoff” (agent-facing, not user-facing); show “Review comment” first when In Review</td>
+</tr>
+</tbody>
+</table>
+<p>Keep: T1, T5, T6, T9, T10 (reduced), T12 (reduced). Move: T4, T8, row actions. Hide: T3, T7, T11 placeholder. Remove: T2.</p>
+<h3 id="23-setup-setup-pagessetuppagetsx">2.3 Setup (<code>/setup</code>, <code>pages/SetupPage.tsx</code>)</h3>
+<p>Blocks on first view: <strong>3 page blocks</strong> (field with helper text, collapsed Details, Create bar), a “Found” card
+after detection (4), “Reading the local setup status…” while loading. Controls: 1 input, Details summary,
+Create. This page is already near the right size; its problem is the frame around it.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Block / control (file:line)</th>
+<th>Needed by</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Header “Create a project” (<code>SetupPage.tsx:106</code>)</td>
+<td>W1.2b</td>
+<td>keep; on first run say “Open your project”</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Folder field “Project folder or GitHub URL”, placeholder with both forms, helper “Paste a folder or a remote Pharo URL…” (<code>FolderField.tsx:67-95</code>)</td>
+<td>W1.2b</td>
+<td>keep field; shorten helper; Pharo/URL text goes to Details</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Found card: name, “Found”, “N repositories · languages” (<code>FoundCard.tsx</code>)</td>
+<td>W1.2b</td>
+<td>keep</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Details disclosure: name, plugins, “Refine by chat” (<code>SetupDetails.tsx</code>, <code>ChatForm.tsx:12</code>)</td>
+<td>W1.3</td>
+<td>keep collapsed</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Extra permissions (only when required) (<code>SetupPage.tsx:142-148</code>)</td>
+<td>W1.3</td>
+<td>keep (conditional)</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Create bar: button + note “Writes .fluid-coding/project.json, updates the index and opens the map.” (<code>ApplyBar.tsx:12-23</code>)</td>
+<td>W1.2b</td>
+<td>keep button; remove the file-path note from the default view; fix “map”</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Success notice “Project X is active. Opening the map…” + “Go now” (<code>SetupPage.tsx:155-165</code>)</td>
+<td>W1.2b</td>
+<td>keep, fix copy</td>
+</tr>
+<tr>
+<td>F</td>
+<td>The whole shell around it: rail (8), open dock with welcome + composer, status bar</td>
+<td>none</td>
+<td>hide until a project exists (see problem 5)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-shell-every-route-layoutshelltsx30-52">2.4 Shell (every route; <code>layout/Shell.tsx:30-52</code>)</h3>
+<p>Blocks: <strong>4</strong> (topbar, rail, dock, status bar). About <strong>40 controls</strong> on first view at 1440 px with the dock open.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Block / control (file:line)</th>
+<th>Needed by</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sh1</td>
+<td>Project switcher (owner / name, chevron; menu: Projects, “Create a new project”) (<code>ProjectSwitcher.tsx:37-76</code>)</td>
+<td>W1.6</td>
+<td>keep</td>
+</tr>
+<tr>
+<td>Sh2</td>
+<td>Forge logo link (<code>ForgeLink.tsx</code>)</td>
+<td>none</td>
+<td>hide (move to Settings &gt; Project)</td>
+</tr>
+<tr>
+<td>Sh3</td>
+<td>Review selector: branch pill, “review” badge, menu with 4 groups and per-row Delete (<code>ReviewSelector.tsx:71-95</code>, <code>ReviewOptions.tsx</code>)</td>
+<td>W4.2</td>
+<td>keep, but make scope visible and move Delete out of this menu</td>
+</tr>
+<tr>
+<td>Sh4</td>
+<td>Dock toggle, icon only (<code>DockToggle.tsx</code>)</td>
+<td>W2, W3</td>
+<td>keep, label it</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Rail Now / Structure / Code / Changes (red count) / Tags (violet count) / Tasks (<code>NavRail.tsx:19-34</code>)</td>
+<td>nav</td>
+<td>keep Now, Tasks, Changes, Structure; hide Code and Tags until used (Tags only matters with proposals)</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Rail bottom Teams, Settings, and text “v0 · local” (<code>NavRail.tsx:37-40,71-73</code>)</td>
+<td>rare</td>
+<td>hide Teams (no workflow uses it); keep Settings; remove “v0 · local”</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Dock header: “Fluid Agent” + “Ready · <label>”, New conversation, Expand, Close (<code>DockHeader.tsx:16-33</code>)</td>
+<td>W2, W3</td>
+<td>keep</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Dock tabs Chat / Changes (count) / History (count) (<code>AgentDock.tsx:85-93</code>)</td>
+<td>W3, W4</td>
+<td>keep Chat and History; merge dock “Changes” into the Changes page</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Welcome “What are we building?” (<code>ChatWelcome.tsx</code>)</td>
+<td>W2.8</td>
+<td>keep, make it the “ask a question” home</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Dock composer: textarea, attach input + button, mode, provider, model, context chip, gear, send (<code>AgentRunForm.tsx</code>, <code>AttachControl.tsx:33-45</code>)</td>
+<td>W2.8</td>
+<td>keep textarea + send; hide attach and chips behind the gear</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Dock footer “Context stays in this workspace” + “Configure” (links to <code>/agents</code>, which redirects to <code>/settings/agents</code>, <code>App.tsx:56</code>, <code>AgentDock.tsx:141</code>)</td>
+<td>rare</td>
+<td>remove (duplicates the gear’s “More settings”)</td>
+</tr>
+<tr>
+<td>St1</td>
+<td>Status dot “service” + facts popover (Mode, Source, Generation, Status, Service, Contract, Project, Projects, Symbols, Cells, Layers, Domains, Tags, Tasks, Index warnings, “Reconfigure this project”) (<code>StatusBarView.tsx:40-82</code>, <code>layout/statusModel.ts:51-73</code>)</td>
+<td>W1.7</td>
+<td>hide the 12 internal facts; keep a dot and a warnings count</td>
+</tr>
+<tr>
+<td>St2</td>
+<td>“Pair other device” (<code>PairButton.tsx:26</code>)</td>
+<td>rare</td>
+<td>move to Settings</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-vocabulary">3. Vocabulary</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Terms the UI uses today (file:line)</th>
+<th>Proposed single term</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The landing page</td>
+<td>“Now” in rail (<code>NavRail.tsx:21</code>), “Home” in docs and code comments, titles “Pick the next task” / current task (<code>NowPage.tsx:59</code>), “Back to Now” (<code>NowHeader.tsx:19</code>)</td>
+<td>Home (route <code>/</code>, label “Home”); “Back” in chat</td>
+</tr>
+<tr>
+<td>A unit of work</td>
+<td>“Task” (rail “Tasks”, “Create task”, <code>TaskDraftCard.tsx:46</code>), “issue” (“New issue”, <code>TasksPage.tsx:71</code>; “Create issues”), “card”, “brief” (“Task brief”, <code>TaskDetail.tsx:24</code>), “Outcome” (form field, <code>TaskCreateForm.tsx:48</code>), “local:14” vs “#14”</td>
+<td>Task, everywhere in the UI; “issue” only for text that names the forge’s object (“Open issue on github”, <code>TaskCard.tsx:29</code>)</td>
+</tr>
+<tr>
+<td>The task screen</td>
+<td>Rail “Tasks”, page title “Board” (<code>TasksPage.tsx:57</code>), Home “Tasks board” and “Open in board”</td>
+<td>Board (rail and title)</td>
+</tr>
+<tr>
+<td>Status names</td>
+<td>“Todo / In Progress / In Review / Done / Archived” (<code>packages/contracts/src/tasks.ts:14-20</code>), “doing” in the drop model (<code>lib/taskDrop.ts:19</code>), “Review” as a column verb</td>
+<td>Todo, In progress, In review, Done</td>
+</tr>
+<tr>
+<td>Isolated copy of the code for a task</td>
+<td>“worktree” (Current task, Start work notice), “branch” (“Copy branch”, <code>TaskDetailActions.tsx:34</code>), “task branch”, “checkout” (“Main checkout”)</td>
+<td>Workspace copy only if user testing shows “worktree” is opaque; otherwise “worktree” in details and “branch” in headlines; never both in one sentence</td>
+</tr>
+<tr>
+<td>What the topbar selector does</td>
+<td>Aria “Review target”, menu “Compare a branch” (<code>ReviewSelector.tsx:77,85</code>), badge “review”, state “Reviewing”, <code>ADR-0043</code> “review target”</td>
+<td>Reviewing: <branch> (label), menu “Review a branch”</td>
+</tr>
+<tr>
+<td>Looking at a task’s result</td>
+<td>“Review” (card), “Review changes” (detail), “Open change review” (Home), “Open full review”, “To review”, “Review queue”, “Tasks in review”, “Review comment”, “Analyse run”, “Analyser”</td>
+<td>Review (verb, one button on every surface); “Needs review” for the list; “Comment” for feedback</td>
+</tr>
+<tr>
+<td>The code diff page</td>
+<td>Rail “Changes”, dock tab “Changes”, Home card “To review”, “Change brief”</td>
+<td>Changes (page); dock tab renamed “Proposed edits” or removed</td>
+</tr>
+<tr>
+<td>The matrix page</td>
+<td>Rail “Structure”, title “The shape of the change”, “Structure matrix”, setup copy “the map” (<code>ApplyBar.tsx:22</code>)</td>
+<td>Structure; never “map”</td>
+</tr>
+<tr>
+<td>The agent</td>
+<td>“Fluid Agent” (dock, chat labels), “AI coding assistant” (aria, <code>AgentDock.tsx:78</code>), “AI chat panel” (<code>DockToggle.tsx:8</code>), “Agents are guests” page, “agent” vs provider names</td>
+<td>Agent (UI), “Fluid Agent” only in the dock header</td>
+</tr>
+<tr>
+<td>The side panel</td>
+<td>“dock” (code, docs), “AI chat panel” (toggle), “assistant” (aria)</td>
+<td>Agent panel</td>
+</tr>
+<tr>
+<td>Where I type a goal</td>
+<td>“task bar” (docs), “composer”, “intake”, “New task chat”, “Describe a task…”, “Explain with the agent”</td>
+<td>Ask the agent (one label per surface: “Describe a task” on Home, “Ask a question” in the panel)</td>
+</tr>
+<tr>
+<td>Chat history</td>
+<td>“Chats” (task detail), “History” (dock tab), “parked chats” / “Back to now” (<code>TaskChats.tsx:62</code>, <code>NowChatCard.tsx</code>), “Archive”</td>
+<td>Conversations</td>
+</tr>
+<tr>
+<td>Permission level</td>
+<td>“trust”, “mode”, “propose / edit / auto” (<code>AgentControls.tsx:43-47</code>)</td>
+<td>Access: “Suggest only / Edit files / Auto” (needs confirmation, not decided here)</td>
+</tr>
+<tr>
+<td>Parts of the project</td>
+<td>“project”, “workspace”, “repo” (<code>ProjectSwitcher.tsx:44</code>), “checkout”</td>
+<td>Project (switcher, setup); Repository for each folder</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-problems-worth-an-ab-choice">4. Problems worth an A/B choice</h2>
+<h3 id="1-home-does-too-many-jobs">1. Home does too many jobs</h3>
+<p>Evidence: audit 2.1 (8 blocks, 21 controls, 3 “not available yet” lines); <code>NowPage.tsx:99-127</code> mounts six cards
+whose spec order is 1 to 6 (<code>docs/design/home-now.md</code>); Home is simultaneously a status page, a chat entry, a
+review inbox and a health report. Header links “Tasks board” and “Open change review” duplicate the rail.</p>
+<ul>
+<li><strong>A. One-question Home (“What now?”).</strong> Show a single block chosen by state: running -&gt; the run, waiting for me
+-&gt; the review item, otherwise -&gt; the next task with Start work; the task bar stays under it. Everything else
+(queue, model health) is reached by the rail. Trade-off: very approachable, but power users lose the overview
+and the server must pick the “one thing” reliably.</li>
+<li><strong>B. Same page, two tiers.</strong> Keep the Now/Next split but cap it at three blocks: “Working” (agent + current
+task merged), “Needs you” (patches, tasks in review, proposed tags merged) and “Next” (next task); model health
+and stub lines go. Trade-off: keeps the overview and the existing cards’ data, still shows three blocks and
+needs a merged card contract.</li>
+</ul>
+<h3 id="2-where-ask-a-question-lives">2. Where “ask a question” lives</h3>
+<p>Evidence: W2.1 (three inputs: <code>TaskComposer.tsx:59</code>, <code>AgentRunForm.tsx:41</code>, <code>TaskCreateForm.tsx:23</code>); Home and
+dock are visible together and use the same <code>ChatField</code> for different jobs (ADR-0038; <code>Shell.tsx:15</code>); Home bar
+only proposes issues (<code>TaskComposer.tsx:96</code>); Board “New issue” re-implements intake (<code>TasksPage.tsx:70</code>).</p>
+<ul>
+<li><strong>A. One input in the dock, with a mode.</strong> Remove the Home bar and the Board chat; the dock composer gets two
+explicit intents, “Ask” and “Create a task”, and Home/Board “New task” simply focus it. Trade-off: one
+mental model and one field; the dock must stay open (it already opens by default), and intake’s streamed card
+moves into a narrow panel.</li>
+<li><strong>B. Two surfaces with different names and looks.</strong> Home keeps a prominent “Describe a task” bar (creates
+issues only); the dock is renamed and restyled “Ask the agent” (questions and coding). The Board form loses its
+chat. Trade-off: the primary action stays on the landing page, but two fields remain and the visual
+distinction must be strong to stop users mixing them.</li>
+</ul>
+<h3 id="3-where-review-starts">3. Where review starts</h3>
+<p>Evidence: W4.1 (eight entries; <code>?patch=</code> and <code>?worktree=</code> links ignored by <code>ChangesPage</code>; four verbs for one
+act); topbar selector is a branch pill (<code>ReviewSelector.tsx:73-83</code>), card “Review” is a text button
+(<code>TaskCardButtons.tsx:39</code>); the decision point (Changes) has no comment, merge or PR control (<code>ChangesPage.tsx:123</code>
+is disabled stubs).</p>
+<ul>
+<li><strong>A. Review begins on the task.</strong> The only entry is a single “Review” button on the card, Home item and detail;
+it opens Changes scoped to that task, with a “Reviewing task #14” bar carrying Comment, Merge/Open PR and Back.
+The topbar selector is demoted to “Compare any branch” in a menu. Trade-off: matches the user’s mental model
+(a task, not a branch); free-branch review becomes a second-class path.</li>
+<li><strong>B. Review begins from a scope switch.</strong> Keep the topbar as the one place that sets scope, but make it a
+visible mode (“Reviewing: 14-fix-login”, with exit), and every “Review” button simply sets it and navigates.
+Changes gets the same action bar. Trade-off: one consistent global state for all pages (Structure, analysis),
+at the cost of an extra global concept to teach.</li>
+</ul>
+<h3 id="4-navigation-rail-versus-workflow-stages">4. Navigation rail versus workflow stages</h3>
+<p>Evidence: rail items Now, Structure, Code, Changes, Tags, Tasks, Teams, Settings (<code>NavRail.tsx:19-40</code>) are
+object types, while the workflows are Describe, Work, Review, Merge; session analysis is outside the rail
+(ADR-0028); Tags and Teams have no step in W1 to W4 (Tags only through “proposed” counts, ADR-0004).</p>
+<ul>
+<li><strong>A. Stage rail.</strong> Rail = Home, Board, Review (Changes + Structure + analysis as tabs of one page), Settings;
+Code, Tags and Teams move under Settings or a “More” item. Trade-off: the rail now tells the story and has four
+entries; Structure and Code lose one-click access and tabs must carry the scoped state.</li>
+<li><strong>B. Keep the object rail, mark the path.</strong> Keep all pages, but group them (“Work”: Home, Board; “Inspect”:
+Changes, Structure, Code; “Manage”: Tags, Teams, Settings), show only counters that need action, and hide
+Code/Tags/Teams until the project has data for them. Trade-off: no re-learning for current users and no
+page merge work; the rail is still about nine items and approachability gains are smaller.</li>
+</ul>
+<h3 id="5-first-run-setup-versus-an-empty-project">5. First-run setup versus an empty project</h3>
+<p>Evidence: W1.2b (<code>/setup</code> inside the full Shell, rail and dock visible, <code>App.tsx:46-60</code>); setup copy “opens the
+map” (<code>ApplyBar.tsx:22</code>); after Create the user lands on Home with empty cards (“No agent run yet.”, “Nothing in
+todo.”, <code>CurrentAgentCard.tsx:46</code>, <code>NextTaskCard.tsx:35</code>); Welcome says “Welcome back” with no projects
+(<code>WelcomePage.tsx:33</code>).</p>
+<ul>
+<li><strong>A. Setup as a standalone first screen, then a guided empty Home.</strong> <code>/setup</code> and <code>/welcome</code> render without
+the shell (one centred card, like Welcome), and a new project’s Home shows one checklist: “Connect an agent”,
+“Describe your first task” (the bar), “Start work”. Trade-off: strongest first impression and fewer wrong
+clicks; adds a state to Home and a tracked “first task done” flag.</li>
+<li><strong>B. Open straight into the project, setup inline.</strong> If the launch directory is detected, skip the form: create
+the project with defaults and open Home, with a banner “Project <name> created. Change” linking to the
+details. Trade-off: zero decisions to start; writes <code>.fluid-coding/project.json</code> before explicit consent,
+which conflicts with ADR-0015 (“nothing is written before Apply”) and <code>docs/setup.md</code>.</li>
+</ul>
+<h3 id="6-review-decisions-are-spread-across-board-changes-and-the-dock">6. Review decisions are spread across Board, Changes and the dock</h3>
+<p>Evidence: comment on the Board detail (<code>TaskReviewComment.tsx</code>), merge icon on the card
+(<code>TaskCardButtons.tsx:49-66</code>), patch apply in the dock (<code>AgentDock.tsx:123-131</code>), disabled stubs on Changes
+(<code>BriefActions.tsx</code>), PR as a link in the detail (<code>TaskDetail.tsx:69-73</code>). A single decision (“accept this work”)
+has four homes.</p>
+<ul>
+<li><strong>A. A decision bar on Changes.</strong> Add one sticky bar to Changes with Comment, Merge (local) or Open PR (forge),
+and Discard; remove the disabled stubs; the Board card keeps only a “Review” button. Trade-off: one place for
+the end of the loop; Changes becomes task-aware and needs the task context from the review target.</li>
+<li><strong>B. Decide from the Board only.</strong> Keep Changes read-only and make the In Review detail panel the “decision
+panel” (Comment, Merge, PR, Discard) with a link back to the diff; put a “Back to <task>” button on Changes.
+Trade-off: no change to Changes, but the user moves between two pages to read and to decide, which is the
+current friction.</li>
+</ul>
+<h3 id="7-chrome-that-exposes-internals">7. Chrome that exposes internals</h3>
+<p>Evidence: status popover with 12 internal facts (<code>layout/statusModel.ts:51-73</code>); 8 chat controls per field
+(<code>AgentControls.tsx:59-122</code>); “Task brief” with Read/Check/Rules (<code>TaskDetail.tsx:46-60</code>); route path in UI text
+(“click a cell to open /code”, <code>StructurePage.tsx:111</code>); ids such as “local:14”, <code>generation</code>.</p>
+<ul>
+<li><strong>A. Progressive disclosure by default.</strong> Every surface shows the minimum (textarea and send; dot and
+warnings; brief and actions) and one “Details” disclosure reveals the rest, as <code>/setup</code> already does
+(<code>SetupDetails.tsx</code>). Trade-off: consistent and cheap to build; some settings need an extra click.</li>
+<li><strong>B. An Easy / Expert switch in General settings.</strong> Expert keeps today’s density, Easy hides providers,
+trust, facts and handoff. Trade-off: users choose their level and screenshots stay stable; two UIs to test and
+a risk that defaults decide who ever sees the full tool.</li>
+</ul>
+<h2 id="5-not-determined">5. Not determined</h2>
+<ul>
+<li>Whether any surface shows autowork activity (queue, next pick) beyond the “auto” tag on todo cards.</li>
+<li>Whether Home’s Current agent card can display <code>failed</code> (spec says it cannot; code not traced beyond the card).</li>
+<li>Whether the review scope resets to main after a merge or drop on Done.</li>
+<li>Whether the teal “scoped” bar from <code>docs/design/workflow-board.md</code> section 3 exists in <code>styles.css</code>.</li>
+<li>Real first-view counts at 1440 px (counts above are from the code, not from a running app).</li>
+<li><code>?patch=</code> / <code>?worktree=</code> handling by <code>ChangesPage</code> was checked by search only (no other file under <code>pages/</code>
+or <code>components/</code> reads <code>location.search</code>).</li>
+</ul>
+<h2 id="6-decisions-2026-11-30">6. Decisions (2026-11-30)</h2>
+<p>Chosen by the user from the mockups <code>approach-home-mockup.html</code>, <code>approach-review-mockup.html</code> and
+<code>approach-shell-mockup.html</code>. Each choice becomes one implementation sub-issue of #172.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Choice</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Home does too many jobs</td>
+<td><strong>B</strong>: three blocks, Working, Needs you, Next</td>
+<td>Model health and “not available yet” lines leave Home</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Where “ask a question” lives</td>
+<td><strong>A</strong>: one input in the agent panel with Ask / Create a task</td>
+<td>Home and Board “New task” focus it; the Home bar and Board chat go</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Where review starts</td>
+<td><strong>A</strong>: one “Review” button on the task, “Reviewing #N” bar</td>
+<td>Needs an ADR-0043 amendment: the topbar selector becomes “Review a branch” in a menu</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rail versus workflow stages</td>
+<td><strong>A</strong>: stage rail Home, Board, Review, Settings; Code, Tags, Teams under More</td>
+<td>Review = Changes, Structure, analysis as tabs; covers #158 wave 2 “page hierarchy”</td>
+</tr>
+<tr>
+<td>5</td>
+<td>First run versus empty project</td>
+<td><strong>A</strong>: standalone setup, then a “Get started” checklist on Home</td>
+<td>Keeps ADR-0015 (nothing written before Apply)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Review decisions are spread</td>
+<td><strong>A</strong>: one decision bar on Changes (Comment, Merge or Open PR, Discard)</td>
+<td>Goes with 3A and 4A; the disabled stubs go</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Chrome that exposes internals</td>
+<td><strong>A</strong>: progressive “Details” disclosure on every surface</td>
+<td>No Easy / Expert switch</td>
+</tr>
+</tbody>
+</table>
+<p>Problem 1 B keeps no Home chat bar: the bar is removed by choice 2 A, and “New task” focuses the agent panel.</p>
+</article><p class="source-note">Source: <a href="https://github.com/badetitou/fluid-coding/blob/main/docs/design/user-workflows.md">docs/design/user-workflows.md</a>· synced into this static site by <code>scripts/sync-docs.mjs</code></p></main><footer class="site-footer"><div class="container footer-inner"><span>fluid-coding — a local workbench for reviewing agent-written code.</span><nav class="footer-links" aria-label="Footer navigation"><a class="footer-docs" href="/fluid-coding-site/docs/">Documentation</a><a href="https://github.com/badetitou/fluid-coding">GitHub ↗</a></nav></div></footer></body></html>
