@@ -77,8 +77,8 @@ Status is kept current in the last section; the diagram is the target, not the c
 <td>5</td>
 <td>Done agent work goes to Review; inspect the worktree</td>
 <td><code>in-review</code> status; inspection with structure, model, diff, sessions</td>
-<td>Done: the review card sets the worktree scope used by Structure, Changes and session analysis (<a href="/fluid-coding-site/docs/decisions/ADR-0043-review-target-branch/">ADR-0043</a>)</td>
-<td><code>TaskStatus::InReview</code>, <a href="/fluid-coding-site/docs/decisions/ADR-0028-session-analysis-rendering/">ADR-0028</a>, <code>useReviewTask</code></td>
+<td>Done: the card’s Review button follows <code>/review/changes?task=&lt;key&gt;</code> and the page sets the worktree scope used by Structure, Changes and session analysis (<a href="/fluid-coding-site/docs/decisions/ADR-0056-review-starts-on-the-task/">ADR-0056</a>); the card also shows Running, Waiting and Run failed without opening the dock (#207)</td>
+<td><code>TaskStatus::InReview</code>, <a href="/fluid-coding-site/docs/decisions/ADR-0028-session-analysis-rendering/">ADR-0028</a>, <code>useReviewTask</code>, <code>TaskRunPill</code></td>
 </tr>
 <tr>
 <td>5.1</td>
