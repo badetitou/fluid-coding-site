@@ -91,7 +91,7 @@ Status is kept current in the last section; the diagram is the target, not the c
 <td>6</td>
 <td>Validate, integrate into <code>main</code></td>
 <td>Merge the task branch into <code>main</code>, clean the worktree</td>
-<td>Done (#98): dropping a card on Done merges a local task branch with <code>--no-ff</code> into the main checkout, or merges its PR/MR on GitHub/GitLab; refusals show in a notification. Worktrees are not removed automatically (ADR-0029)</td>
+<td>Done (#98): dropping a card on Done merges a local task branch with <code>--no-ff</code> into the main checkout, or merges its PR/MR on GitHub/GitLab; refusals show in a notification. Worktrees are not removed automatically (ADR-0029). On a project with a connected GitHub or GitLab account the Changes decision bar opens a pull request instead (#209, ADR-0016): the branch is pushed, the task stays In Review</td>
 <td>Board drag to Done (<code>task_merge.rs</code>, <a href="../STATUS.md">STATUS</a>)</td>
 </tr>
 </tbody>
