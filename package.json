@@ -1,0 +1,14 @@
+{
+  "name": "model-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@awesome.me/webawesome": "3.15.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
