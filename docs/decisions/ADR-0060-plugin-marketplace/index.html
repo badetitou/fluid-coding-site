@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ADR-0060 — Plugin marketplace: a plain-file catalog, checksum-verified installs, `.fluid/plugins.json` · fluid-coding</title><meta name="description" content="- Status: proposed"><meta property="og:title" content="ADR-0060 — Plugin marketplace: a plain-file catalog, checksum-verified installs, `.fluid/plugins.json` · fluid-coding"><meta property="og:description" content="- Status: proposed"><link rel="icon" type="image/svg+xml" href="/fluid-coding-site/demo/logo.svg"><link rel="stylesheet" href="/fluid-coding-site/_astro/SiteLayout.B3RsJrfg.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container header-inner"><a class="brand" href="/fluid-coding-site/"><img src="/fluid-coding-site/demo/logo.svg" alt="" width="30" height="30"><span>fluid-coding</span></a><nav class="nav-links" aria-label="Main navigation"><a class="nav-link" href="/fluid-coding-site/">Overview</a><a class="nav-link" href="/fluid-coding-site/#how-it-works">How it works</a><a class="nav-link" href="/fluid-coding-site/#faq">FAQ</a><a class="nav-link nav-download" href="/fluid-coding-site/#download">Download</a></nav></div></header><main id="main" class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/fluid-coding-site/docs/">Docs</a> <span aria-hidden="true">/</span> ADR-0060 — Plugin marketplace: a plain-file catalog, checksum-verified installs, `.fluid/plugins.json`</nav><article class="prose"><h1 id="adr-0060--plugin-marketplace-a-plain-file-catalog-checksum-verified-installs-fluidpluginsjson">ADR-0060 — Plugin marketplace: a plain-file catalog, checksum-verified installs, <code>.fluid/plugins.json</code></h1>
+<ul>
+<li>Status: proposed</li>
+<li>Date: 2026-12-02</li>
+<li>Deciders: Benoit (to validate)</li>
+<li>Relates to: ADR-0059 (review-tab plugins), AGENTS.md rules 4 (repository is the source of truth) and 6
+(contracts before prose)</li>
+</ul>
+<h2 id="context">Context</h2>
+<p>Review tabs are plugins (ADR-0059): a project drops a <code>plugin.json</code> into <code>.fluid/plugins/&lt;dir&gt;/</code>. Users
+need to find those plugins, install them and switch them off without copying files by hand. The
+catalog has to stay plain files, so the repository stays the source of truth, and the server must never
+write a plugin it has not verified.</p>
+<h2 id="decision">Decision</h2>
+<ol>
+<li><strong>Catalog format.</strong> A JSON file (<code>fixtures/contracts/plugin-catalog.json</code>, zod <code>pluginCatalogSchema</code>,
+Rust <code>PluginCatalog</code>). <code>version</code> is the format version (<code>1</code>). Each entry has <code>id</code>, <code>version</code>,
+<code>description</code>, <code>source</code> (an <code>http(s)</code> URL of the plugin’s <code>plugin.json</code>) and <code>checksum</code> (lowercase
+hex SHA-256 of the bytes at <code>source</code>). Ids follow the manifest rule; duplicates are refused.</li>
+<li><strong>Where the catalog comes from.</strong> <code>.fluid/plugins.json</code> (<code>catalogUrl</code>) names it. The project commits
+that file, so the team chooses the catalog. A project with no <code>catalogUrl</code> shows an empty marketplace.</li>
+<li><strong>Install.</strong> <code>fluid-server</code> fetches the catalog and the manifest with a timeout, a redirect limit and a
+size cap. It checks the manifest’s SHA-256 against the catalog, then checks that its <code>id</code> and <code>version</code>
+match the entry, then writes <code>.fluid/plugins/&lt;id&gt;/plugin.json</code> through a temp file. Nothing is written
+before every check passes. Re-installing a newer catalog version updates the plugin; there is no
+automatic update.</li>
+<li><strong>Enable and disable.</strong> <code>.fluid/plugins.json</code> (<code>disabled</code>, sorted ids) records the switch. A plugin is
+enabled unless listed there. Review tabs skip disabled plugins. Enable and disable need only the local
+install, so they work while the catalog is offline.</li>
+<li><strong>Typed errors.</strong> Every refusal is a <code>MarketplaceErrorCode</code> (<code>notConfigured</code>, <code>catalogUnavailable</code>,
+<code>invalidCatalog</code>, <code>notInCatalog</code>, <code>downloadFailed</code>, <code>checksumMismatch</code>, <code>invalidManifest</code>,
+<code>manifestMismatch</code>, <code>notInstalled</code>, <code>invalidSettings</code>, <code>io</code>) with a status and the wire <code>code</code>.</li>
+<li><strong>Routes.</strong> <code>GET /api/plugins/marketplace</code>, <code>POST /api/plugins/{id}/install|enable|disable</code>. The web page
+at <code>/plugins</code> lists, installs and toggles plugins.</li>
+</ol>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li>The server now makes outbound HTTP requests to the catalog URL the project names. The URL is in a
+committed file, and it is only read when the marketplace is opened or an install starts.</li>
+<li>The checksum proves the manifest matches the catalog; it does not prove the catalog is trustworthy.
+Trust in the catalog is trust in the URL the project committed.</li>
+<li>A manifest is data (a renderer kind and capabilities), not code, so an installed plugin runs no
+third-party code (as ADR-0059).</li>
+<li>Out of scope: publishing, monetization, forge or other plugin kinds, auto-updates, uninstall.</li>
+</ul>
+</article><p class="source-note">Source: <a href="https://github.com/badetitou/fluid-coding/blob/main/docs/decisions/ADR-0060-plugin-marketplace.md">docs/decisions/ADR-0060-plugin-marketplace.md</a>· synced into this static site by <code>scripts/sync-docs.mjs</code></p></main><footer class="site-footer"><div class="container footer-inner"><span>fluid-coding — a local workbench for reviewing agent-written code.</span><nav class="footer-links" aria-label="Footer navigation"><a class="footer-docs" href="/fluid-coding-site/docs/">Documentation</a><a href="https://github.com/badetitou/fluid-coding">GitHub ↗</a></nav></div></footer></body></html>
