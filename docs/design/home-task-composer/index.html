@@ -18,16 +18,16 @@ early return, so typed text survives the first <code>/api/now</code> response.</
 </ul>
 <h2 id="look">Look</h2>
 <ul>
-<li><strong>The same chat field as the dock</strong> (<code>ChatField</code>): <code>›</code> prompt line, two-row textarea, a context chip,
-a gear popover and chips for trust mode, provider and model, in the same order. No chat shell:
+<li><strong>The same chat field as the dock</strong> (<code>ChatField</code>): <code>›</code> prompt line, two-row textarea, a context chip
+and chips for trust mode, provider and model, in the same order. No chat shell:
 no header, tabs, history or <strong>New conversation</strong> button on Home.</li>
 <li>Provider and model chips write the same machine-level General settings as the dock and Settings →
 General. Mode is fixed to <code>propose</code> and disabled: the intake endpoint does not accept a trust mode.
 The context chip is disabled too: the endpoint sends no files. Both keep a title explaining why.</li>
-<li>The gear popover shows the active command and the link to Settings; the dock’s copy adds its issue
-input.</li>
+<li>The composer has no settings popover and no issue input: chats launch through tasks, so runs use the
+current task key. Settings stays reachable from the navigation.</li>
 <li>No status chip and no Details fold (#198): the mode, provider, model and context chips sit on the
-same row as the gear and Send, and wrap at narrow widths. The send button title gives the shortcut,
+same row as Send, and wrap at narrow widths. The send button title gives the shortcut,
 or why it is disabled (offline, open questions); offline also shows in the placeholder.</li>
 <li>Placeholder: “Describe a task for this project…”.</li>
 <li>Phone width (375 px): full width with the page gutter; the draft card stacks its buttons.</li>
@@ -167,7 +167,7 @@ parent is no longer invisible. The composer calls <code>onCreated</code> (refetc
 <tbody>
 <tr>
 <td><code>components/agent/ChatField.tsx</code></td>
-<td>shared prompt line, popovers, chips and send. Props: <code>view</code>, <code>actions</code>, <code>controls</code>, <code>details</code></td>
+<td>shared prompt line, context popover, chips and send. Props: <code>view</code>, <code>actions</code>, <code>controls</code>, <code>attach</code></td>
 </tr>
 <tr>
 <td><code>components/agent/ChatComposer.tsx</code>, <code>AgentControls.tsx</code></td>
@@ -175,7 +175,7 @@ parent is no longer invisible. The composer calls <code>onCreated</code> (refetc
 </tr>
 <tr>
 <td><code>components/agent/AgentRunForm.tsx</code></td>
-<td>dock wiring of <code>ChatField</code> with issue input and run actions</td>
+<td>dock wiring of <code>ChatField</code> with run actions</td>
 </tr>
 <tr>
 <td><code>components/now/TaskComposer.tsx</code></td>
@@ -219,7 +219,7 @@ failure passes through, sub-task failure carries the parent.</p>
 </li>
 <li>
 <p><code>components/agent/ChatField.test.tsx</code>: the shared field renders the prompt line and all chips with no
-status chip or Details fold, and can disable the mode/context chips for intake.</p>
+status chip, settings popover or Details fold, and can disable the mode/context chips for intake.</p>
 </li>
 <li>
 <p><code>components/now/TaskComposer.test.tsx</code>: Home has the same field and labels but no chat-shell controls.</p>
