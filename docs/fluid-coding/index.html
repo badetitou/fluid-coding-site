@@ -46,7 +46,7 @@
       <p class="mini-label">THE REVIEW WORKBENCH · “WHAT DID THE AGENT CHANGE?”</p>
       <h1>fluid-coding</h1>
       <p class="docs-lead">A local workbench for understanding and reviewing what agents write: a structure map, durable tags, Change Briefs, chat-driven patches and editing in one place. It plugs in the agents you already use (<code>opencode</code>, <code>claude-code</code>) rather than replacing them.</p>
-      <p class="docs-note">In development. The repository is private, so access to the repository and builds may be restricted.</p>
+      <p class="docs-note">In development: prereleases are published on <a href="https://github.com/badetitou/fluid-coding/releases/latest">GitHub Releases</a> (macOS arm64).</p>
 
       <h2>Example: a review session</h2>
       <ol class="docs-steps">
@@ -58,13 +58,18 @@
       </ol>
       <p>Supported providers: TypeScript, JavaScript, Java and Pharo Tonel. Optional LLM narrative is shown as enrichment, never as evidence.</p>
 
-      <h2>Example: install on macOS</h2>
+      <h2>Download the app (macOS)</h2>
+<p>Download <code>fluid-coding-&lt;version&gt;-macos-arm64.zip</code> from the <a href="https://github.com/badetitou/fluid-coding/releases/latest">latest release</a> and move <code>fluid-coding.app</code> to <code>/Applications</code>. Bundles are ad-hoc signed but not notarized, so clear the download quarantine once:</p>
+<pre><code>xattr -cr /Applications/fluid-coding.app
+open /Applications/fluid-coding.app</code></pre>
+
+      <h2>Or build and install from source</h2>
 <pre><code># build and install the app to ~/Applications
 bash scripts/install-local.sh
 
 # bind the app to a local project
 fluid-coding ~/dev/my-project</code></pre>
-      <p>The app bundles the web assets and the Rust server in one binary and serves on <code>127.0.0.1</code>: no sudo, no network. Testers with access can also download a prerelease archive from GitHub Releases (macOS arm64, ad-hoc signed, not notarized).</p>
+      <p>The app bundles the web assets and the Rust server in one binary and serves on <code>127.0.0.1</code>: no sudo, no network.</p>
 
       <h2>Example: run the web UI on mock data</h2>
 <pre><code>pnpm install
