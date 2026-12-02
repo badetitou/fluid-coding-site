@@ -3,7 +3,7 @@ import "@awesome.me/webawesome/dist/components/button/button.js";
 import "@awesome.me/webawesome/dist/components/card/card.js";
 import "@awesome.me/webawesome/dist/components/badge/badge.js";
 import "@awesome.me/webawesome/dist/components/details/details.js";
-import "@awesome.me/webawesome/dist/translations/fr.js";
+import "@awesome.me/webawesome/dist/translations/en.js";
 
 // Enhance native HTML so content and navigation still work without this bundle.
 for (const link of document.querySelectorAll("a.button, a.header-cta")) {

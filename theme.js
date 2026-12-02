@@ -8,7 +8,7 @@
     if (saved === "light" || saved === "dark") preference = saved;
   } catch (error) {
     if (!(error instanceof DOMException)) throw error;
-    console.warn("Impossible de lire la préférence de thème.", error);
+    console.warn("Unable to read the theme preference.", error);
   }
 
   function applyTheme() {
@@ -46,8 +46,8 @@
         }
       } catch (error) {
         if (!(error instanceof DOMException)) throw error;
-        console.warn("Impossible de mémoriser la préférence de thème.", error);
-        feedback.textContent = "Le thème est appliqué, mais ce navigateur ne permet pas de mémoriser votre choix.";
+        console.warn("Unable to save the theme preference.", error);
+        feedback.textContent = "The theme is applied, but this browser cannot save your preference.";
         feedback.hidden = false;
       }
     });
