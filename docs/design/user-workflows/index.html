@@ -124,7 +124,7 @@ PLACE, CHOICES (too many choices at once), DEAD (control or flow that leads nowh
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="mermaid"><code><span class="line"><span style="color:#F97583">flowchart</span><span style="color:#B392F0"> TD</span></span>
 <span class="line"><span style="color:#FFAB70">    A</span><span style="color:#F97583">([</span><span style="color:#9ECBFF">I have a goal</span><span style="color:#F97583">])</span><span style="color:#F97583"> --&gt;</span><span style="color:#FFAB70"> B</span><span style="color:#F97583">{</span><span style="color:#9ECBFF">Where do I type?</span><span style="color:#F97583">}</span></span>
 <span class="line"><span style="color:#FFAB70">    B </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Home task bar</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> C</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Intake run, streamed</span><span style="color:#F97583">]</span></span>
-<span class="line"><span style="color:#FFAB70">    B </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Board: New issue &gt; Explain with the agent</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> C</span></span>
+<span class="line"><span style="color:#FFAB70">    B </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Board: New task</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> C</span></span>
 <span class="line"><span style="color:#FFAB70">    B </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">Dock composer</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> D</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Coding run: Ask / Edit / Review</span><span style="color:#F97583">]</span></span>
 <span class="line"><span style="color:#FFAB70">    C </span><span style="color:#F97583">--&gt;|</span><span style="color:#9ECBFF">agent asks</span><span style="color:#F97583">|</span><span style="color:#FFAB70"> Q</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Question card</span><span style="color:#F97583">]</span><span style="color:#F97583"> --&gt;</span><span style="color:#FFAB70"> C</span></span>
 <span class="line"><span style="color:#FFAB70">    C </span><span style="color:#F97583">--&gt;</span><span style="color:#FFAB70"> E</span><span style="color:#F97583">[</span><span style="color:#9ECBFF">Draft card or set: Create task / Discard</span><span style="color:#F97583">]</span></span>
@@ -148,11 +148,11 @@ PLACE, CHOICES (too many choices at once), DEAD (control or flow that leads nowh
 <td>2.1</td>
 <td>Find the place to type</td>
 <td>“Tell it what I want”</td>
-<td>Home task bar <code>components/now/TaskComposer.tsx:59-98</code>; dock composer <code>components/agent/AgentRunForm.tsx:41-52</code>; Board form <code>components/TaskCreateForm.tsx:23-107</code></td>
-<td>Home: “Describe a task for this project…”. Dock: “Ask about the codebase, fix an issue, or review your changes…”. Board: “New issue” panel with “Outcome”, “Target”, “Body” and a button “Explain with the agent”</td>
-<td>Choose which of three inputs to use</td>
+<td>Home task bar <code>components/now/TaskComposer.tsx:59-98</code>; dock composer <code>components/agent/AgentRunForm.tsx:41-52</code></td>
+<td>Home: “Describe a task for this project…”. Dock: “Ask about the codebase, fix an issue, or review your changes…”</td>
+<td>Choose which of two inputs to use</td>
 <td>0035, 0038</td>
-<td>DUP + WRONG PLACE: three chat entries; Home and dock are visually the same field (<code>ChatField</code>, ADR-0038) but do different things (intake proposes an issue, dock runs an agent). Both are visible at once on Home at &gt;900 px because the dock starts open (<code>layout/Shell.tsx:15</code>, <code>layout/dockSheet.ts:15-17</code>).</td>
+<td>DUP + WRONG PLACE: two chat entries; Home and dock are visually the same field (<code>ChatField</code>, ADR-0038) but do different things (intake proposes an issue, dock runs an agent). Both are visible at once on Home at &gt;900 px because the dock starts open (<code>layout/Shell.tsx:15</code>, <code>layout/dockSheet.ts:15-17</code>).</td>
 </tr>
 <tr>
 <td>2.2</td>
@@ -206,13 +206,13 @@ PLACE, CHOICES (too many choices at once), DEAD (control or flow that leads nowh
 </tr>
 <tr>
 <td>2.7</td>
-<td>Board path (manual)</td>
+<td>Board path (agent-driven)</td>
 <td>“I know exactly what I want”</td>
-<td><code>/tasks</code> header button “New issue” <code>pages/TasksPage.tsx:70-72</code></td>
-<td>Form (above) and its own agent chat “Explain with the agent”</td>
-<td>Fill or delegate</td>
+<td><code>/tasks</code> header button “New task” <code>pages/TasksPage.tsx:71-73</code></td>
+<td>Opens the dock’s “Create a task” intake mode, focused</td>
+<td>Describe the task</td>
 <td>0035</td>
-<td>DUP: second implementation of intake, a smaller chat (<code>TaskIntakeChat.tsx</code>) that fills the form; a set is refused and sends the user to Home (<code>docs/design/home-task-composer.md</code>, “The Board takes one issue”).</td>
+<td>None after #225: the Board’s manual form is gone and creation stays agent-driven.</td>
 </tr>
 <tr>
 <td>2.8</td>
@@ -540,8 +540,8 @@ the user in two columns.</p>
 <p>Visible “not available yet” strings: 3 (<code>CurrentTaskCard.tsx:75-76</code>, <code>ReviewCard.tsx:14</code>). Keep: 4 blocks (H1, B1,
 C2/C3 conditional, merged review). Hide/move: C1 empty state, C6, B1 chips. Remove: H3, M, 3 stub lines.</p>
 <h3 id="22-board--tasks-tasks-pagestaskspagetsx">2.2 Board / Tasks (<code>/tasks</code>, <code>pages/TasksPage.tsx</code>)</h3>
-<p>Blocks on first view: <strong>8</strong> (header, toolbar, forge connect row, 4 columns, detail panel), up to 6 more when
-conditional (refresh status, CI error, warnings, action notice, create form, review error: <code>TasksPage.tsx:103-128</code>).
+<p>Blocks on first view: <strong>8</strong> (header, toolbar, forge connect row, 4 columns, detail panel), up to 5 more when
+conditional (refresh status, CI error, warnings, action notice, review error: <code>TasksPage.tsx:103-128</code>).
 About <strong>15 controls above the columns</strong> (header 4, search + 4 source filters, 2 Connect buttons, refresh) and up
 to 7 per card.</p>
 <table>
@@ -580,9 +580,9 @@ to 7 per card.</p>
 </tr>
 <tr>
 <td>T5</td>
-<td>“New issue” (primary) (<code>:70-72</code>)</td>
+<td>“New task” (primary) (<code>:71-73</code>)</td>
 <td>W2.7</td>
-<td>keep, but see problem 2 (duplicate of Home bar)</td>
+<td>keep: opens the dock’s agent-driven “Create a task” mode</td>
 </tr>
 <tr>
 <td>T6</td>
@@ -802,7 +802,7 @@ Create. This page is already near the right size; its problem is the frame aroun
 </tr>
 <tr>
 <td>A unit of work</td>
-<td>“Task” (rail “Tasks”, “Create task”, <code>TaskDraftCard.tsx:46</code>), “issue” (“New issue”, <code>TasksPage.tsx:71</code>; “Create issues”), “card”, “brief” (“Task brief”, <code>TaskDetail.tsx:24</code>), “Outcome” (form field, <code>TaskCreateForm.tsx:48</code>), “local:14” vs “#14”</td>
+<td>“Task” (rail “Tasks”, “Create task”, <code>TaskDraftCard.tsx:46</code>), “issue” (“Open issue on github”, <code>TaskCard.tsx:29</code>; “Create issues”), “card”, “brief” (“Task brief”, <code>TaskDetail.tsx:24</code>), “New task” (<code>TasksPage.tsx:71</code>), “local:14” vs “#14”</td>
 <td>Task, everywhere in the UI; “issue” only for text that names the forge’s object (“Open issue on github”, <code>TaskCard.tsx:29</code>)</td>
 </tr>
 <tr>
@@ -852,7 +852,7 @@ Create. This page is already near the right size; its problem is the frame aroun
 </tr>
 <tr>
 <td>Where I type a goal</td>
-<td>“task bar” (docs), “composer”, “intake”, “New task chat”, “Describe a task…”, “Explain with the agent”</td>
+<td>“task bar” (docs), “composer”, “intake”, “New task chat”, “Describe a task…”</td>
 <td>Ask the agent (one label per surface: “Describe a task” on Home, “Ask a question” in the panel)</td>
 </tr>
 <tr>
@@ -888,18 +888,18 @@ and stub lines go. Trade-off: keeps the overview and the existing cards’ data,
 needs a merged card contract.</li>
 </ul>
 <h3 id="2-where-ask-a-question-lives">2. Where “ask a question” lives</h3>
-<p>Evidence: W2.1 (three inputs: <code>TaskComposer.tsx:59</code>, <code>AgentRunForm.tsx:41</code>, <code>TaskCreateForm.tsx:23</code>); Home and
+<p>Evidence: W2.1 (two inputs: <code>TaskComposer.tsx:59</code>, <code>AgentRunForm.tsx:41</code>); Home and
 dock are visible together and use the same <code>ChatField</code> for different jobs (ADR-0038; <code>Shell.tsx:15</code>); Home bar
-only proposes issues (<code>TaskComposer.tsx:96</code>); Board “New issue” re-implements intake (<code>TasksPage.tsx:70</code>).</p>
+only proposes issues (<code>TaskComposer.tsx:96</code>); Board “New task” opens the dock’s intake mode (<code>TasksPage.tsx:71</code>).</p>
 <ul>
-<li><strong>A. One input in the dock, with a mode.</strong> Remove the Home bar and the Board chat; the dock composer gets two
+<li><strong>A. One input in the dock, with a mode.</strong> Remove the Home bar; the dock composer gets two
 explicit intents, “Ask” and “Create a task”, and Home/Board “New task” simply focus it. Trade-off: one
 mental model and one field; the dock must stay open (it already opens by default), and intake’s streamed card
 moves into a narrow panel.</li>
 <li><strong>B. Two surfaces with different names and looks.</strong> Home keeps a prominent “Describe a task” bar (creates
-issues only); the dock is renamed and restyled “Ask the agent” (questions and coding). The Board form loses its
-chat. Trade-off: the primary action stays on the landing page, but two fields remain and the visual
-distinction must be strong to stop users mixing them.</li>
+issues only); the dock is renamed and restyled “Ask the agent” (questions and coding). The Board has no input
+of its own; its “New task” opens the dock. Trade-off: the primary action stays on the landing page, but two
+fields remain and the visual distinction must be strong to stop users mixing them.</li>
 </ul>
 <h3 id="3-where-review-starts">3. Where review starts</h3>
 <p>Evidence: W4.1 (eight entries; <code>?patch=</code> and <code>?worktree=</code> links ignored by <code>ChangesPage</code>; four verbs for one
