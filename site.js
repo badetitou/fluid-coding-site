@@ -5,7 +5,7 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let phraseIndex = 0;
 let characterCount = phrases[0].length;
 let deleting = true;
-let headlinePaused = false;
+let animate = !reducedMotion.matches;
 let headlineTimer;
 
 function stopHeadline() {
@@ -31,27 +31,29 @@ function typeHeadline() {
 
 function syncHeadline() {
   stopHeadline();
-  headlineToggle.hidden = reducedMotion.matches;
-  if (reducedMotion.matches) {
+  headlineToggle.hidden = false;
+  headlineToggle.textContent = animate ? "Pause animation" : "Play animation";
+  if (!animate) {
     phraseIndex = 0;
     characterCount = phrases[0].length;
     deleting = true;
     headline.textContent = phrases[0];
     return;
   }
-  if (!headlinePaused && !document.hidden) {
+  if (!document.hidden) {
     headline.classList.add("is-animating");
     headlineTimer = setTimeout(typeHeadline, 2800);
   }
 }
 
 headlineToggle.addEventListener("click", () => {
-  headlinePaused = !headlinePaused;
-  headlineToggle.setAttribute("aria-pressed", String(headlinePaused));
-  headlineToggle.textContent = headlinePaused ? "Resume animation" : "Pause animation";
+  animate = !animate;
   syncHeadline();
 });
-reducedMotion.addEventListener("change", syncHeadline);
+reducedMotion.addEventListener("change", () => {
+  animate = !reducedMotion.matches;
+  syncHeadline();
+});
 document.addEventListener("visibilitychange", syncHeadline);
 syncHeadline();
 

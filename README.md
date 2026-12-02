@@ -64,7 +64,8 @@ must not shift as phrases change.
 The headline leads with "AI moves fast. Read before you trust." Its second
 line cycles through three phrases with a typing/deleting effect in `site.js`.
 A visible pause/resume control stops the animation; it also stops while the
-page is hidden. Reduced-motion mode shows the complete, static first phrase,
+page is hidden. Reduced-motion mode shows the complete, static first phrase (with a
+"Play animation" button to opt in),
 and the same headline is available without JavaScript. Screen readers receive
 a stable heading rather than individual typed characters. Invisible full
 phrases reserve the required space without fixing the heading height.
