@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+  <title>Structure: docs and demo — Model</title>
+  <meta name="description" content="See a whole codebase as a layer by domain matrix and what a diff really touches, with Structure. Try the interactive matrix.">
+  <link rel="canonical" href="https://model.badetitou.fr/docs/structure/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="../../assets/ui.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script type="module" src="../../assets/ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Model, home"><img src="../../assets/mark.svg" width="32" height="32" alt="">model<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../#approche">The approach</a>
+        <a href="../../#ecosysteme">The projects</a>
+        <a href="../" aria-current="page">Docs &amp; demos</a>
+      </nav>
+      <div class="header-actions">
+        <label class="theme-control" hidden>
+          <span>Theme</span>
+          <select id="theme-select" aria-label="Theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <a class="header-cta" href="https://github.com/badetitou/Structure">Structure on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <p class="theme-feedback" role="status" hidden></p>
+
+  <main id="contenu">
+    <article class="container docs-page docs-section">
+      <p class="docs-crumbs"><a href="../">Docs &amp; demos</a> / Structure</p>
+      <p class="mini-label">THE MAP · “HOW IS IT ORGANISED?”</p>
+      <h1>Structure</h1>
+      <p class="docs-lead">Structure folds a call graph into a matrix: each row is a <strong>layer</strong> (<code>entry</code>, <code>business</code>, <code>persistence</code>, <code>model</code>, <code>util</code>, plus <code>ui</code> and <code>api_client</code> for front ends) and each column is a <strong>domain</strong> derived from packages and modules.</p>
+
+      <h2>Demo: the matrix, in miniature</h2>
+      <p>Select a cell to see what it calls (green) and which cells call it (blue). Keyboard: Tab, then Enter or Space.</p>
+      <div class="docs-matrix" id="docs-matrix" role="group" aria-label="Sample layer by domain matrix">
+        <div class="dm-head" aria-hidden="true"><span></span><span>account</span><span>order</span><span>catalog</span></div>
+        <div class="dm-row"><span class="dm-layer">entry</span>
+          <button type="button" data-cell="entry-account" data-calls="business-account" data-callers="">entry / account</button>
+          <button type="button" data-cell="entry-order" data-calls="business-order business-catalog" data-callers="">entry / order</button>
+          <button type="button" data-cell="entry-catalog" data-calls="business-catalog" data-callers="">entry / catalog</button></div>
+        <div class="dm-row"><span class="dm-layer">business</span>
+          <button type="button" data-cell="business-account" data-calls="persistence-account" data-callers="entry-account entry-order business-order">business / account</button>
+          <button type="button" data-cell="business-order" data-calls="persistence-order business-account" data-callers="entry-order">business / order</button>
+          <button type="button" data-cell="business-catalog" data-calls="persistence-catalog" data-callers="entry-order entry-catalog">business / catalog</button></div>
+        <div class="dm-row"><span class="dm-layer">persistence</span>
+          <button type="button" data-cell="persistence-account" data-calls="" data-callers="business-account">persistence / account</button>
+          <button type="button" data-cell="persistence-order" data-calls="" data-callers="business-order">persistence / order</button>
+          <button type="button" data-cell="persistence-catalog" data-calls="" data-callers="business-catalog">persistence / catalog</button></div>
+      </div>
+      <p class="docs-status" id="docs-matrix-status" role="status">Select a cell. Sample data, not a real analysis.</p>
+
+      <h2>Example: impact of a change</h2>
+      <p>Edit <code>AccountMapper.java</code> and pick <em>Working tree</em> in the history panel. The changed cell (<code>persistence/account</code>) turns red and its transitive callers (<code>business/account</code>, <code>entry/account</code>, <code>entry/order</code>) are shaded by distance. The Diff panel shows the textual diff next to the matrix. The same works for any <code>base..head</code> range or a commit from the Git history.</p>
+
+      <h2>Example: front and back in one matrix</h2>
+      <p>Open several folders at once. Each project gets its own layer band, and a front domain and the back domain it calls share a column. HTTP calls are matched to endpoints and GWT RPC calls to their service implementations. Three views are available: Normal, Dense (uniform tiles for big projects) and Flame (column widths by size).</p>
+
+      <h2>Example: run it</h2>
+<pre><code># desktop app (Rust stable, Node 20+, tauri-cli)
+cd app/ui &amp;&amp; npm install
+cd ../src-tauri &amp;&amp; cargo tauri dev
+
+# try the UI on sample data in a browser
+cd app/ui &amp;&amp; npm run dev
+# then open /?sample=matrix-multi for the front + back sample</code></pre>
+      <p>In the app, click <strong>Open project…</strong>, choose a Java, TypeScript or Pharo folder, then <strong>Analyze</strong>.</p>
+
+      <h2>Example: on GitHub pull requests</h2>
+      <p>The browser extension (Chrome, Edge, Firefox) adds a <strong>Structure</strong> tab to GitHub pull requests with the PR's matrix and impact, computed in the browser with WebAssembly and without a SCIP index. Download <code>structure-extension-&lt;version&gt;.zip</code> from the latest GitHub release, unzip it and load the folder unpacked.</p>
+
+      <p class="docs-actions"><a class="text-link" href="https://github.com/badetitou/Structure">Structure on GitHub <span aria-hidden="true">↗</span></a></p>
+      <p class="docs-pager"><a href="../fluid/">← fluid</a> <a href="../fluid-coding/">Next: fluid-coding →</a></p>
+    </article>
+  </main>
+
+  <footer class="container site-footer"><div class="footer-top"><a class="brand" href="../../"><img src="../../assets/mark.svg" width="28" height="28" alt="">model<span class="brand-dot">.</span></a><p>Tools for understanding software.<br>An ecosystem designed and developed by <a href="https://badetitou.fr">Badetitou</a>.</p><a class="back-top" href="#contenu">Back to top <span aria-hidden="true">↑</span></a></div><div class="footer-bottom"><span>model.badetitou.fr</span><nav aria-label="Project repositories"><a href="https://github.com/badetitou/Model">Model ↗</a><a href="https://github.com/badetitou/Structure">Structure ↗</a><a href="https://github.com/badetitou/fluid-coding">fluid-coding ↗</a><a href="https://github.com/badetitou/fluid">fluid ↗</a></nav><a href="https://badetitou.fr">badetitou.fr ↗</a></div></footer>
+  <script src="../docs.js" defer></script>
+</body>
+</html>

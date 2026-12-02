@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+  <title>fluid-coding: docs and example — Model</title>
+  <meta name="description" content="Review what coding agents write with fluid-coding: Change Briefs, patches, trust modes and checkpoints, in a local workbench.">
+  <link rel="canonical" href="https://model.badetitou.fr/docs/fluid-coding/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="../../assets/ui.css">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../docs.css">
+  <script type="module" src="../../assets/ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Model, home"><img src="../../assets/mark.svg" width="32" height="32" alt="">model<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="../../#approche">The approach</a>
+        <a href="../../#ecosysteme">The projects</a>
+        <a href="../" aria-current="page">Docs &amp; demos</a>
+      </nav>
+      <div class="header-actions">
+        <label class="theme-control" hidden>
+          <span>Theme</span>
+          <select id="theme-select" aria-label="Theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <a class="header-cta" href="https://github.com/badetitou/fluid-coding">fluid-coding on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <p class="theme-feedback" role="status" hidden></p>
+
+  <main id="contenu">
+    <article class="container docs-page docs-section">
+      <p class="docs-crumbs"><a href="../">Docs &amp; demos</a> / fluid-coding</p>
+      <p class="mini-label">THE REVIEW WORKBENCH · “WHAT DID THE AGENT CHANGE?”</p>
+      <h1>fluid-coding</h1>
+      <p class="docs-lead">A local workbench for understanding and reviewing what agents write: a structure map, durable tags, Change Briefs, chat-driven patches and editing in one place. It plugs in the agents you already use (<code>opencode</code>, <code>claude-code</code>) rather than replacing them.</p>
+      <p class="docs-note">In development. The repository is private, so access to the repository and builds may be restricted.</p>
+
+      <h2>Example: a review session</h2>
+      <ol class="docs-steps">
+        <li><strong>Connect a project.</strong> The first run opens the “Connect this project” screen with the detected root filled in.</li>
+        <li><strong>Prepare the work.</strong> Write a brief and pick tasks from local Markdown issues, GitHub issues or GitLab work items (forge adapters are not wired yet).</li>
+        <li><strong>Propose a patch.</strong> The agent chat suggests changes; an explicit trust mode decides what may be written.</li>
+        <li><strong>Review.</strong> Read the Change Brief and the structure map, and open files in the Monaco editor with hover and go-to-definition, or in VS Code.</li>
+        <li><strong>Apply or roll back.</strong> Every applied patch has a checkpoint you can restore.</li>
+      </ol>
+      <p>Supported providers: TypeScript, JavaScript, Java and Pharo Tonel. Optional LLM narrative is shown as enrichment, never as evidence.</p>
+
+      <h2>Example: install on macOS</h2>
+<pre><code># build and install the app to ~/Applications
+bash scripts/install-local.sh
+
+# bind the app to a local project
+fluid-coding ~/dev/my-project</code></pre>
+      <p>The app bundles the web assets and the Rust server in one binary and serves on <code>127.0.0.1</code>: no sudo, no network. Testers with access can also download a prerelease archive from GitHub Releases (macOS arm64, ad-hoc signed, not notarized).</p>
+
+      <h2>Example: run the web UI on mock data</h2>
+<pre><code>pnpm install
+pnpm dev                       # http://127.0.0.1:4100
+cargo run -p fluid-server      # Rust API on http://127.0.0.1:4200
+VITE_API_MODE=server pnpm dev  # UI on :4100, /api proxied to :4200</code></pre>
+      <p>The local API refuses foreign <code>Host</code> and <code>Origin</code> headers.</p>
+
+      <p class="docs-actions"><a class="text-link" href="https://github.com/badetitou/fluid-coding">fluid-coding on GitHub <span aria-hidden="true">↗</span></a></p>
+      <p class="docs-pager"><a href="../structure/">← Structure</a></p>
+    </article>
+  </main>
+
+  <footer class="container site-footer"><div class="footer-top"><a class="brand" href="../../"><img src="../../assets/mark.svg" width="28" height="28" alt="">model<span class="brand-dot">.</span></a><p>Tools for understanding software.<br>An ecosystem designed and developed by <a href="https://badetitou.fr">Badetitou</a>.</p><a class="back-top" href="#contenu">Back to top <span aria-hidden="true">↑</span></a></div><div class="footer-bottom"><span>model.badetitou.fr</span><nav aria-label="Project repositories"><a href="https://github.com/badetitou/Model">Model ↗</a><a href="https://github.com/badetitou/Structure">Structure ↗</a><a href="https://github.com/badetitou/fluid-coding">fluid-coding ↗</a><a href="https://github.com/badetitou/fluid">fluid ↗</a></nav><a href="https://badetitou.fr">badetitou.fr ↗</a></div></footer>
+</body>
+</html>
