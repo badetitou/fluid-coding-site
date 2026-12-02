@@ -1,3 +1,60 @@
+const headline = document.querySelector("#headline-text");
+const headlineToggle = document.querySelector("#headline-toggle");
+const phrases = [...document.querySelectorAll(".headline-measure")].map((element) => element.textContent);
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let phraseIndex = 0;
+let characterCount = phrases[0].length;
+let deleting = true;
+let headlinePaused = false;
+let headlineTimer;
+
+function stopHeadline() {
+  clearTimeout(headlineTimer);
+  headline.classList.remove("is-animating");
+}
+
+function typeHeadline() {
+  const phrase = phrases[phraseIndex];
+  characterCount += deleting ? -1 : 1;
+  headline.textContent = phrase.slice(0, characterCount);
+  let delay = deleting ? 35 : 75;
+  if (characterCount === 0) {
+    phraseIndex = (phraseIndex + 1) % phrases.length;
+    deleting = false;
+    delay = 350;
+  } else if (characterCount === phrase.length && !deleting) {
+    deleting = true;
+    delay = 2800;
+  }
+  headlineTimer = setTimeout(typeHeadline, delay);
+}
+
+function syncHeadline() {
+  stopHeadline();
+  headlineToggle.hidden = reducedMotion.matches;
+  if (reducedMotion.matches) {
+    phraseIndex = 0;
+    characterCount = phrases[0].length;
+    deleting = true;
+    headline.textContent = phrases[0];
+    return;
+  }
+  if (!headlinePaused && !document.hidden) {
+    headline.classList.add("is-animating");
+    headlineTimer = setTimeout(typeHeadline, 2800);
+  }
+}
+
+headlineToggle.addEventListener("click", () => {
+  headlinePaused = !headlinePaused;
+  headlineToggle.setAttribute("aria-pressed", String(headlinePaused));
+  headlineToggle.textContent = headlinePaused ? "Resume animation" : "Pause animation";
+  syncHeadline();
+});
+reducedMotion.addEventListener("change", syncHeadline);
+document.addEventListener("visibilitychange", syncHeadline);
+syncHeadline();
+
 const cells = [...document.querySelectorAll("[data-cell]")];
 const viewButtons = [...document.querySelectorAll("[data-view]")];
 const description = document.querySelector("#matrix-description");
@@ -58,19 +115,19 @@ function renderMatrix() {
   }
 
   if (!activeCell) {
-    description.textContent = "Sélectionnez une cellule pour suivre ses dépendances.";
-    legend.textContent = "3 couches · 3 domaines";
+    description.textContent = "Select a cell to follow its dependencies.";
+    legend.textContent = "3 layers · 3 domains";
     return;
   }
 
   if (isImpact) {
     const names = [...dependents].map(cellName);
-    description.textContent = `${cellName(activeCell)} modifié. ${names.length ? `Appelants affectés : ${names.join(", ")}.` : "Aucun appelant dans cet exemple."}`;
-    legend.textContent = "Orange : modifié · Bleu : appelants affectés";
+    description.textContent = `${cellName(activeCell)} changed. ${names.length ? `Affected callers: ${names.join(", ")}.` : "No callers in this example."}`;
+    legend.textContent = "Orange: changed · Blue: affected callers";
   } else {
     const names = [...dependencies].map(cellName);
-    description.textContent = `${cellName(activeCell)} → ${names.length ? names.join(", ") : "aucune dépendance sortante"}. ${dependents.size} cellule(s) appelante(s).`;
-    legend.textContent = "Vert : sélection et dépendances · Bleu : appelants";
+    description.textContent = `${cellName(activeCell)} → ${names.length ? names.join(", ") : "no outgoing dependencies"}. ${dependents.size} calling ${dependents.size === 1 ? "cell" : "cells"}.`;
+    legend.textContent = "Green: selection and dependencies · Blue: callers";
   }
 }
 

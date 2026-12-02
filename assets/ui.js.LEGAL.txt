@@ -42,7 +42,7 @@ Bundled license information:
 @awesome.me/webawesome/dist/chunks/chunk.JATN5J6W.js:
 @awesome.me/webawesome/dist/chunks/chunk.MW5BGCHS.js:
 @awesome.me/webawesome/dist/components/details/details.js:
-@awesome.me/webawesome/dist/translations/fr.js:
+@awesome.me/webawesome/dist/translations/en.js:
   /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
 
 @lit/reactive-element/css-tag.js:

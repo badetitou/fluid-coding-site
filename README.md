@@ -1,122 +1,142 @@
 # model.badetitou.fr
 
-Vitrine en français de l'écosystème Model. Site statique HTML/CSS/JavaScript,
-avec les composants [Web Awesome](https://webawesome.com/), sans framework,
-sans police distante ni outil de suivi.
+An English-language showcase for the Model ecosystem. Static HTML/CSS/JavaScript
+with [Web Awesome](https://webawesome.com/) components, no application framework,
+remote fonts or tracking.
 
-## Composants
+## Components
 
-Les boutons d'action, cartes de projets, badges et accordéons utilisent
-respectivement `wa-button`, `wa-card`, `wa-badge` et `wa-details`.
-`ui.js` enrichit le HTML natif après chargement de la bibliothèque : sans
-JavaScript, liens, cartes et FAQ native restent disponibles.
+Action buttons, project cards, badges and disclosures use `wa-button`,
+`wa-card`, `wa-badge` and `wa-details`, respectively.
+`ui.js` enhances native HTML after the library loads: without JavaScript,
+links, cards and the native FAQ remain available.
 
-Les composants et leur thème sont compilés et hébergés localement, sans CDN.
-Seuls les composants utilisés et la traduction française sont importés.
-Le sélecteur de thème et la matrice conservent leurs contrôles natifs.
-Les variables CSS et les classes `wa-light` / `wa-dark` raccordent la
-bibliothèque aux thèmes inspirés de badetitou.fr.
+The components and their theme are bundled and hosted locally, without a CDN.
+Only the components in use and their English translation are imported.
+The theme selector and matrix keep their native controls.
+CSS variables and the `wa-light` / `wa-dark` classes connect the library
+to the themes inspired by badetitou.fr.
 
-Après une modification de `ui.js` ou des dépendances :
+After changing `ui.js` or dependencies:
 
 ```sh
 npm ci
 npm run build
 ```
 
-Le build esbuild produit `assets/ui.js`, `assets/ui.css`, les notices de
-licence et la licence Web Awesome. Ces fichiers générés sont versionnés :
-GitHub Pages peut toujours servir directement la racine sans build distant.
+The esbuild build generates `assets/ui.js`, `assets/ui.css`, third-party
+notices and the Web Awesome license. These generated files are versioned:
+GitHub Pages can still serve the repository root without a remote build.
 
-## Prévisualiser
+## Preview
 
-À la racine du dépôt :
+From the repository root:
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Ouvrir http://127.0.0.1:8080. Les chemins relatifs permettent aussi une
-prévisualisation sous le chemin de projet GitHub Pages.
+Open http://127.0.0.1:8080. Relative asset paths also support previews under
+the GitHub Pages project path.
 
-## Vérifier
+## Validate
 
 ```sh
 node --check site.js
+node --check theme.js
 npm run build
 git diff --check
 ```
 
-Dans le navigateur, tester les deux modes de la matrice, la sélection au
-clavier (Tab puis Entrée ou Espace), la désélection, les cellules sans
-dépendance/appelant, les liens d'ancrage et les questions dépliables.
-Vérifier l'absence de débordement horizontal à 320, 390, 768, 1024 et 1440 px.
-Tester également les modes Système, Clair et Sombre, la conservation du choix
-après rechargement et le suivi de la préférence système en mode Système.
+In the browser, test both matrix modes, keyboard selection (Tab, then Enter
+or Space), deselection, cells without dependencies or callers, anchor links
+and FAQ disclosures. Check for horizontal overflow at 320, 390, 768, 1024
+and 1440 px. Also test System, Light and Dark themes, persistence after
+reload and live system preference changes in System mode.
+Check the English metadata, accessibility labels, interactive messages,
+storage-error message and no-JavaScript content.
+Check the headline through a complete typing/deleting cycle, pause/resume,
+and live changes to the reduced-motion preference. The text below the headline
+must not shift as phrases change.
 
-## Identité visuelle et thèmes
+## Headline and readability
 
-La palette s'inspire de [badetitou.fr](https://badetitou.fr) : fonds neutres,
-gris bleuté en sombre, cartes arrondies et accents menthe, bleu et violet.
-La typographie reste une pile système pour ne pas charger de police distante.
+The headline leads with "AI moves fast. Read before you trust." Its second
+line cycles through three phrases with a typing/deleting effect in `site.js`.
+A visible pause/resume control stops the animation; it also stops while the
+page is hidden. Reduced-motion mode shows the complete, static first phrase,
+and the same headline is available without JavaScript. Screen readers receive
+a stable heading rather than individual typed characters. Invisible full
+phrases reserve the required space without fixing the heading height.
 
-Les couleurs des composants sont définies par des variables CSS utilisant
-`light-dark()`. Sans JavaScript, `color-scheme` suit la préférence de l'appareil.
-Le sélecteur propose Système (par défaut), Clair et Sombre. `theme.js` applique
-le choix mémorisé avant le chargement des styles pour éviter un flash du mauvais
-thème. Seule cette préférence est conservée dans `localStorage` (`model-theme`).
-Si le stockage est bloqué, le changement fonctionne pour la page en cours et
-un message signale que le choix ne peut pas être mémorisé.
+Main reading text is at least 16 px, with 12–14 px secondary labels rather
+than miniature text. The matrix scrolls horizontally within its own labeled,
+keyboard-focusable region on narrow screens instead of shrinking symbol names.
 
-Le PNG de partage est généré depuis son SVG source. Pour le régénérer avec
-librsvg installé :
+## Visual identity and themes
+
+The palette draws from [badetitou.fr](https://badetitou.fr): neutral surfaces,
+blue-gray dark backgrounds, rounded cards, and mint, blue and purple accents.
+Typography uses a system font stack to avoid remote font requests.
+The header, ecosystem map, footer and favicon use the
+[official Model logo](https://github.com/badetitou/Model/blob/main/assets/logo.svg),
+preserved unchanged in `assets/mark.svg`.
+
+Component colors are CSS variables using `light-dark()`. Without JavaScript,
+`color-scheme` follows the device preference. The selector offers System
+(the default), Light and Dark. `theme.js` applies a saved preference before
+styles load to avoid a flash of the wrong theme. Only this preference is
+stored in `localStorage` (`model-theme`). If storage is blocked, the theme
+still changes for the current page and a message explains that the choice
+cannot be saved.
+
+The social preview PNG is generated from its SVG source. To regenerate it
+with librsvg installed:
 
 ```sh
 rsvg-convert -o assets/social.png assets/social.svg
 ```
 
-## Déployer
+## Deploy
 
-GitHub Pages publie les fichiers de la racine. Le fichier `CNAME` déclare
-`model.badetitou.fr` ; `.nojekyll` désactive le traitement Jekyll.
+GitHub Pages serves the files at the repository root. `CNAME` declares
+`model.badetitou.fr`; `.nojekyll` disables Jekyll processing.
 
-À effectuer par le propriétaire du domaine :
+The domain owner must:
 
-1. Créer le CNAME DNS `model` vers `badetitou.github.io` (pas vers un chemin
-   de dépôt, ni vers une URL `https://`).
-2. Publier ces changements sur la branche configurée dans Pages.
-3. Vérifier le domaine personnalisé dans Settings → Pages, puis activer
-   **Enforce HTTPS** une fois le certificat disponible.
+1. Create a DNS CNAME record from `model` to `badetitou.github.io` (not to
+   a repository path or an `https://` URL).
+2. Publish the changes to the branch configured in Pages.
+3. Verify the custom domain in Settings → Pages, then enable **Enforce HTTPS**
+   once the certificate is available.
 
-Le fichier `CNAME` ne provisionne ni le DNS ni le certificat. Aucun changement
-de DNS, de configuration distante, ni déploiement n'est effectué par les
-fichiers locaux seuls.
+The `CNAME` file does not provision DNS or certificates. Local files alone
+do not change DNS, remote configuration or deploy the site.
 
-## Contenu et sources
+## Content and sources
 
-La page distingue le moteur des outils clients et précise les limites de
-l'analyse statique et de l'analyse syntaxique sans SCIP.
+The page distinguishes the engine from its client tools and explains
+the limits of static analysis and syntactic analysis without SCIP.
 
-- [Model : capacités, langages et chiffres](https://github.com/badetitou/Model)
-- [Model : architecture et protocole des mesures](https://github.com/badetitou/Model/blob/main/docs/design.md)
-- [Structure : matrice, impact, extension et limites](https://github.com/badetitou/Structure)
-- [fluid-coding : atelier de compréhension et de review](https://github.com/badetitou/fluid-coding)
-- [fluid : exploration GraphQL et analyse dans le navigateur](https://github.com/badetitou/fluid)
+- [Model: capabilities, languages and numbers](https://github.com/badetitou/Model)
+- [Model: architecture and measurement methods](https://github.com/badetitou/Model/blob/main/docs/design.md)
+- [Structure: matrix, impact, extension and limitations](https://github.com/badetitou/Structure)
+- [fluid-coding: understanding and review workbench](https://github.com/badetitou/fluid-coding)
+- [fluid: GraphQL exploration and browser-based analysis](https://github.com/badetitou/fluid)
 
-Lors de la vérification du 2 décembre 2026, le lien profond
-`https://fluid.badetitou.fr/analyse/google/gson` renvoie un statut HTTP 404,
-mais sert bien l'application : l'analyse WASM se termine et ouvre la source
-`model-wasm://google/gson`. Le statut du fallback SPA relève du déploiement
-de fluid, pas de cette vitrine.
+When checked on December 2, 2026, the deep link
+`https://fluid.badetitou.fr/analyse/google/gson` returned HTTP 404 but served
+the application: the WASM analysis completed and opened the
+`model-wasm://google/gson` source. The SPA fallback status is a fluid deployment
+issue, not an issue in this showcase.
 
-Les chiffres affichés sont les mesures documentées de Model sur VS Code,
-pas des benchmarks exécutés par ce site. Les 1–8 ms concernent des requêtes
-sur un modèle déjà construit et chargé, pas l'indexation du dépôt.
-Vérifier ces sources lors de mises à jour des projets ; ne pas présenter
-une fonctionnalité planifiée comme disponible.
+The displayed figures are Model's documented measurements on VS Code,
+not benchmarks run by this site. The 1–8 ms timings refer to queries on
+an already-built, in-memory model, not repository indexing.
+Recheck these sources when projects change; do not present planned
+features as available.
 
-La matrice de la page est une illustration interactive avec un graphe fictif
-défini dans `site.js`, pas une capture de Structure ni une analyse réelle.
-Elle est utilisable au clavier et ses résultats sont annoncés aux lecteurs
-d'écran. Sans JavaScript, le contenu de la vitrine et les liens restent
-accessibles.
+The matrix is an interactive illustration of a fictional graph defined in
+`site.js`, not a Structure screenshot or a real analysis. It supports
+keyboard interaction and announces results to screen readers.
+Without JavaScript, the showcase content and links remain accessible.

@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
-  <title>Model — Comprendre le code. Voir plus loin.</title>
-  <meta name="description" content="Du code source à une architecture lisible. Découvrez Model, Structure, fluid-coding et fluid : un écosystème pour explorer le code, comprendre ses dépendances et mieux le reviewer.">
+  <title>Model — AI moves fast. Read before you trust.</title>
+  <meta name="description" content="AI can change code faster than you can review it. Model, Structure, fluid-coding and fluid help you read the code, understand its architecture and see what each change affects.">
   <link rel="canonical" href="https://model.badetitou.fr/">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://model.badetitou.fr/">
-  <meta property="og:title" content="Model — Comprendre le code. Voir plus loin.">
-  <meta property="og:description" content="Un modèle de code commun. Quatre projets pour explorer l’architecture, mesurer l’impact et garder le contrôle de la review.">
+  <meta property="og:title" content="Model — AI moves fast. Read before you trust.">
+  <meta property="og:description" content="AI speeds up changes. Understanding them is still your job. Explore the code, see the architecture and review with context.">
   <meta property="og:image" content="https://model.badetitou.fr/assets/social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Model : le code est vaste, rendez-le lisible. Model, Structure, fluid-coding et fluid.">
+  <meta property="og:image:alt" content="Model: AI moves fast. Read before you trust. Model, Structure, fluid-coding and fluid.">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <script src="./theme.js"></script>
   <link rel="stylesheet" href="./assets/ui.css">
@@ -25,25 +25,25 @@
   <script src="./site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <a class="skip-link" href="#contenu">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./" aria-label="Model, accueil"><img src="./assets/mark.svg" width="32" height="32" alt="">model<span class="brand-dot">.</span></a>
-      <nav aria-label="Navigation principale">
-        <a href="#approche">L’approche</a>
-        <a href="#ecosysteme">Les projets</a>
-        <a href="#performances">Performances</a>
+      <a class="brand" href="./" aria-label="Model, home"><img src="./assets/mark.svg" width="32" height="32" alt="">model<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#approche">The approach</a>
+        <a href="#ecosysteme">The projects</a>
+        <a href="#performances">Performance</a>
       </nav>
       <div class="header-actions">
         <label class="theme-control" hidden>
-          <span>Thème</span>
-          <select id="theme-select" aria-label="Thème">
-            <option value="system">Système</option>
-            <option value="light">Clair</option>
-            <option value="dark">Sombre</option>
+          <span>Theme</span>
+          <select id="theme-select" aria-label="Theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
           </select>
         </label>
-        <a class="header-cta" href="https://github.com/badetitou/Model">Explorer sur GitHub <span aria-hidden="true">↗</span></a>
+        <a class="header-cta" href="https://github.com/badetitou/Model">Explore on GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </header>
@@ -52,120 +52,130 @@
   <main id="contenu">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> CODE INTELLIGENCE · PAR BADETITOU</p>
-        <h1 id="hero-title">Le code est vaste.<br>Rendez-le <em>lisible.</em></h1>
-        <p class="hero-lede">Comprendre une architecture. Anticiper l’impact d’un changement. Reviewer avec le contexte, pas seulement avec un diff.</p>
-        <p class="hero-description">Un moteur d’analyse rapide, un modèle commun et des outils qui transforment votre code en terrain connu.</p>
+        <p class="eyebrow"><span class="status-dot"></span> CODE INTELLIGENCE · BY BADETITOU</p>
+        <h1 id="hero-title">
+          <span class="sr-only">AI moves fast. Read before you trust.</span>
+          <span aria-hidden="true">AI moves fast.<span class="headline-rotation">
+            <em class="headline-measure">Read before you trust.</em>
+            <em class="headline-measure">See beyond the diff.</em>
+            <em class="headline-measure">Understand every change.</em>
+            <em class="headline-live" id="headline-text">Read before you trust.</em>
+          </span></span>
+        </h1>
+        <button type="button" class="headline-toggle" id="headline-toggle" aria-pressed="false" hidden>Pause animation</button>
+        <p class="hero-lede">AI can change code faster than you can review it. Reading it still matters. Understanding what it affects matters even more.</p>
+        <p class="hero-description">Model and its tools help you read the code, explore its architecture and follow the impact of every change. Don’t just accept the diff. Understand it.</p>
         <div class="actions">
-          <a class="button button-dark" href="#ecosysteme">Découvrir les projets <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="https://fluid.badetitou.fr/analyse/google/gson">Explorer un vrai dépôt <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="#ecosysteme">Discover the projects <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://fluid.badetitou.fr/analyse/google/gson">Explore a real repository <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="hero-footnote"><span>Rust au cœur</span><span>Multi-langage</span><span>Du local au navigateur</span></div>
+        <div class="hero-footnote"><span>Rust at the core</span><span>Multi-language</span><span>Local & browser-based</span></div>
       </div>
 
-      <div class="architecture-demo" aria-label="Démonstration illustrative d’une matrice d’architecture">
+      <div class="architecture-demo" aria-label="Illustrative architecture matrix demo">
         <div class="demo-toolbar"><span><span class="status-dot"></span> ARCHITECTURE EXPLORER</span><span class="demo-file">shop / main</span></div>
-        <div class="demo-heading"><div><p class="mini-label">UNE AUTRE LECTURE DU CODE</p><h2>Tout est connecté.</h2></div><span class="demo-badge">layer × domain</span></div>
-        <div class="view-switch" role="group" aria-label="Vue de la matrice">
+        <div class="demo-heading"><div><p class="mini-label">ANOTHER WAY TO READ CODE</p><h2>Everything is connected.</h2></div><span class="demo-badge">layer × domain</span></div>
+        <div class="view-switch" role="group" aria-label="Matrix view">
           <button type="button" data-view="architecture" aria-pressed="true">Architecture</button>
-          <button type="button" data-view="impact" aria-pressed="false">Impact d’un diff <span class="small-dot"></span></button>
+          <button type="button" data-view="impact" aria-pressed="false">Diff impact <span class="small-dot"></span></button>
         </div>
-        <div class="matrix-scroll">
-          <div class="matrix" role="group" aria-label="Couches et domaines d’une boutique fictive">
-            <span class="matrix-corner" aria-hidden="true">COUCHES / DOMAINES</span><span class="column-label">account</span><span class="column-label">catalog</span><span class="column-label">order</span>
+        <p class="matrix-hint">Scroll sideways to explore the full matrix.</p>
+        <div class="matrix-scroll" tabindex="0" role="region" aria-label="Scrollable architecture matrix">
+          <div class="matrix" role="group" aria-label="Layers and domains of a fictional shop">
+            <span class="matrix-corner" aria-hidden="true">LAYERS / DOMAINS</span><span class="column-label">account</span><span class="column-label">catalog</span><span class="column-label">order</span>
             <span class="row-label">entry<span>01</span></span>
-            <button type="button" class="matrix-cell" data-cell="entry-account" aria-label="entry / account, 4 symboles" aria-pressed="false"><span class="cell-symbol">⌘</span><strong>AccountController</strong><small>4 symboles</small><span class="cell-bars" aria-hidden="true"><i></i><i></i></span></button>
-            <button type="button" class="matrix-cell" data-cell="entry-catalog" aria-label="entry / catalog, 6 symboles" aria-pressed="false"><span class="cell-symbol">⌘</span><strong>CatalogController</strong><small>6 symboles</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
-            <button type="button" class="matrix-cell" data-cell="entry-order" aria-label="entry / order, 5 symboles" aria-pressed="false"><span class="cell-symbol">⌘</span><strong>OrderController</strong><small>5 symboles</small><span class="cell-bars" aria-hidden="true"><i></i><i></i></span></button>
+            <button type="button" class="matrix-cell" data-cell="entry-account" aria-label="entry / account, 4 symbols" aria-pressed="false"><span class="cell-symbol">⌘</span><strong>AccountController</strong><small>4 symbols</small><span class="cell-bars" aria-hidden="true"><i></i><i></i></span></button>
+            <button type="button" class="matrix-cell" data-cell="entry-catalog" aria-label="entry / catalog, 6 symbols" aria-pressed="false"><span class="cell-symbol">⌘</span><strong>CatalogController</strong><small>6 symbols</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <button type="button" class="matrix-cell" data-cell="entry-order" aria-label="entry / order, 5 symbols" aria-pressed="false"><span class="cell-symbol">⌘</span><strong>OrderController</strong><small>5 symbols</small><span class="cell-bars" aria-hidden="true"><i></i><i></i></span></button>
             <span class="row-label">business<span>02</span></span>
-            <button type="button" class="matrix-cell" data-cell="business-account" aria-label="business / account, 8 symboles" aria-pressed="false"><span class="cell-symbol">◇</span><strong>AccountService</strong><small>8 symboles</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
-            <button type="button" class="matrix-cell" data-cell="business-catalog" aria-label="business / catalog, 12 symboles" aria-pressed="false"><span class="cell-symbol">◇</span><strong>CatalogService</strong><small>12 symboles</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-            <button type="button" class="matrix-cell" data-cell="business-order" aria-label="business / order, 9 symboles" aria-pressed="false"><span class="cell-symbol">◇</span><strong>OrderService</strong><small>9 symboles</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <button type="button" class="matrix-cell" data-cell="business-account" aria-label="business / account, 8 symbols" aria-pressed="false"><span class="cell-symbol">◇</span><strong>AccountService</strong><small>8 symbols</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <button type="button" class="matrix-cell" data-cell="business-catalog" aria-label="business / catalog, 12 symbols" aria-pressed="false"><span class="cell-symbol">◇</span><strong>CatalogService</strong><small>12 symbols</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+            <button type="button" class="matrix-cell" data-cell="business-order" aria-label="business / order, 9 symbols" aria-pressed="false"><span class="cell-symbol">◇</span><strong>OrderService</strong><small>9 symbols</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
             <span class="row-label">persistence<span>03</span></span>
-            <button type="button" class="matrix-cell" data-cell="persistence-account" aria-label="persistence / account, 3 symboles" aria-pressed="false"><span class="cell-symbol">▤</span><strong>AccountMapper</strong><small>3 symboles</small><span class="cell-bars" aria-hidden="true"><i></i><i></i></span></button>
-            <button type="button" class="matrix-cell" data-cell="persistence-catalog" aria-label="persistence / catalog, 5 symboles" aria-pressed="false"><span class="cell-symbol">▤</span><strong>CatalogMapper</strong><small>5 symboles</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
-            <button type="button" class="matrix-cell" data-cell="persistence-order" aria-label="persistence / order, 4 symboles" aria-pressed="false"><span class="cell-symbol">▤</span><strong>OrderMapper</strong><small>4 symboles</small><span class="cell-bars" aria-hidden="true"><i></i><i></i></span></button>
+            <button type="button" class="matrix-cell" data-cell="persistence-account" aria-label="persistence / account, 3 symbols" aria-pressed="false"><span class="cell-symbol">▤</span><strong>AccountMapper</strong><small>3 symbols</small><span class="cell-bars" aria-hidden="true"><i></i><i></i></span></button>
+            <button type="button" class="matrix-cell" data-cell="persistence-catalog" aria-label="persistence / catalog, 5 symbols" aria-pressed="false"><span class="cell-symbol">▤</span><strong>CatalogMapper</strong><small>5 symbols</small><span class="cell-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+            <button type="button" class="matrix-cell" data-cell="persistence-order" aria-label="persistence / order, 4 symbols" aria-pressed="false"><span class="cell-symbol">▤</span><strong>OrderMapper</strong><small>4 symbols</small><span class="cell-bars" aria-hidden="true"><i></i><i></i></span></button>
           </div>
         </div>
-        <div class="demo-inspector" aria-live="polite" aria-atomic="true"><span class="inspector-icon" aria-hidden="true">↳</span><p id="matrix-description">Sélectionnez une cellule pour suivre ses dépendances.</p></div>
-        <div class="demo-footer"><span id="matrix-legend"><i class="legend-dot"></i> 3 couches · 3 domaines</span><span>Exemple interactif, données fictives</span></div>
-        <noscript><p class="no-script">Aperçu statique de l’architecture. Activez JavaScript pour explorer les dépendances.</p></noscript>
+        <div class="demo-inspector" aria-live="polite" aria-atomic="true"><span class="inspector-icon" aria-hidden="true">↳</span><p id="matrix-description">Select a cell to follow its dependencies.</p></div>
+        <div class="demo-footer"><span id="matrix-legend"><i class="legend-dot"></i> 3 layers · 3 domains</span><span>Interactive example, fictional data</span></div>
+        <noscript><p class="no-script">Static architecture preview. Enable JavaScript to explore dependencies.</p></noscript>
       </div>
     </section>
 
-    <div class="principle-strip"><div class="container"><p>MOINS DE FICHIERS À PARCOURIR.</p><span aria-hidden="true">↗</span><p>PLUS DE RELATIONS À COMPRENDRE.</p><span class="strip-end">LE CONTEXTE CHANGE TOUT.</span></div></div>
+    <div class="principle-strip"><div class="container"><p>FEWER FILES TO READ.</p><span aria-hidden="true">↗</span><p>MORE CONNECTIONS TO UNDERSTAND.</p><span class="strip-end">CONTEXT CHANGES EVERYTHING.</span></div></div>
 
     <section class="section container" id="approche" aria-labelledby="approche-title">
-      <div class="section-heading"><p class="eyebrow section-number">01 / L’APPROCHE</p><div><h2 id="approche-title">Un diff raconte ce qui change.<br><span class="muted-heading">Le modèle raconte ce que ça touche.</span></h2><p>Une liste de fichiers ne suffit pas à comprendre un logiciel. Il faut relier les symboles, les appels et les dépendances, puis choisir la bonne échelle pour les lire.</p></div></div>
+      <div class="section-heading"><p class="eyebrow section-number">01 / THE APPROACH</p><div><h2 id="approche-title">More code. Less time.<br><span class="muted-heading">Understanding is not optional.</span></h2><p>AI can rewrite a module in seconds. You still need to read the code and decide whether the change makes sense. A diff shows the edits; Model connects the symbols, calls and dependencies so you can see the consequences.</p></div></div>
       <div class="approach-grid">
-        <article><span class="feature-number">[01]</span><h3>Voir l’ensemble</h3><p>Passer des classes et méthodes aux couches et domaines. Lire l’organisation d’un projet sans ouvrir chaque fichier.</p><span class="feature-tag">Compréhension d’architecture</span></article>
-        <article><span class="feature-number">[02]</span><h3>Suivre les conséquences</h3><p>Partir d’un symbole modifié, remonter ses appelants et repérer les zones à examiner au-delà des lignes du diff.</p><span class="feature-tag">Analyse d’impact</span></article>
-        <article><span class="feature-number">[03]</span><h3>Reviewer avec des faits</h3><p>Confronter un changement à sa structure réelle. Les analyses fournissent les faits ; une éventuelle IA aide à les expliquer.</p><span class="feature-tag">Review humaine & assistée</span></article>
+        <article><span class="feature-number">[01]</span><h3>See the whole picture</h3><p>Move from classes and methods to layers and domains. Read a project’s structure without opening every file.</p><span class="feature-tag">Architecture understanding</span></article>
+        <article><span class="feature-number">[02]</span><h3>Follow the consequences</h3><p>Start from a changed symbol, trace its callers and find the areas worth reviewing beyond the lines of the diff.</p><span class="feature-tag">Impact analysis</span></article>
+        <article><span class="feature-number">[03]</span><h3>Review with evidence</h3><p>Check a change against the actual code structure. Analysis provides the facts; optional AI helps explain them.</p><span class="feature-tag">Human & assisted review</span></article>
       </div>
     </section>
 
     <section class="ecosystem-section" id="ecosysteme" aria-labelledby="ecosysteme-title">
       <div class="container">
-        <div class="section-heading"><p class="eyebrow section-number">02 / L’ÉCOSYSTÈME</p><div><h2 id="ecosysteme-title">Un socle commun.<br>Plusieurs façons de voir.</h2><p>Quatre projets complémentaires, pas quatre moteurs concurrents. Model porte la représentation du code ; chaque outil apporte sa propre perspective.</p></div></div>
-        <div class="ecosystem-map" aria-label="Model fournit un socle commun à Structure, fluid-coding et fluid">
-          <a href="#model" class="map-root"><img src="./assets/mark.svg" width="32" height="32" alt=""><span>Model<small>LE SOCLE D’ANALYSE</small></span><span class="map-root-note">entités · relations · occurrences</span></a>
-          <div class="map-branches"><a href="#structure"><span class="project-glyph">▦</span><span>Structure<small>Cartographier & mesurer l’impact</small></span><span aria-hidden="true">↗</span></a><a href="#fluid-coding"><span class="project-glyph">⌘</span><span>fluid-coding<small>Comprendre & reviewer le travail</small></span><span aria-hidden="true">↗</span></a><a href="#fluid"><span class="project-glyph">≈</span><span>fluid<small>Explorer & composer ses vues</small></span><span aria-hidden="true">↗</span></a></div>
+        <div class="section-heading"><p class="eyebrow section-number">02 / THE ECOSYSTEM</p><div><h2 id="ecosysteme-title">One shared foundation.<br>More than one perspective.</h2><p>Four complementary projects, not four competing engines. Model represents the code; each tool brings its own perspective.</p></div></div>
+        <div class="ecosystem-map" aria-label="Model provides a shared foundation for Structure, fluid-coding and fluid">
+          <a href="#model" class="map-root"><img src="./assets/mark.svg" width="32" height="32" alt=""><span>Model<small>THE ANALYSIS FOUNDATION</small></span><span class="map-root-note">entities · relations · occurrences</span></a>
+          <div class="map-branches"><a href="#structure"><span class="project-glyph">▦</span><span>Structure<small>Map architecture & assess impact</small></span><span aria-hidden="true">↗</span></a><a href="#fluid-coding"><span class="project-glyph">⌘</span><span>fluid-coding<small>Understand & review the work</small></span><span aria-hidden="true">↗</span></a><a href="#fluid"><span class="project-glyph">≈</span><span>fluid<small>Explore & compose views</small></span><span aria-hidden="true">↗</span></a></div>
         </div>
 
         <article class="project-card model-card" id="model">
-          <div class="project-overview"><div class="project-meta"><span>LE MOTEUR</span><span class="pill">Rust · CLI · bibliothèque</span></div><h3>Model<span class="accent">.</span></h3><p class="project-pitch">Le code change de langage.<br>Pas votre façon de le comprendre.</p><p>Model construit une représentation commune d’un dépôt : fichiers, classes, méthodes, relations et occurrences. Un seul modèle de code pour interroger et analyser des projets multi-langages.</p><a class="text-link" href="https://github.com/badetitou/Model">Explorer Model sur GitHub <span aria-hidden="true">↗</span></a></div>
-          <div class="project-details"><ol class="pipeline"><li><span>01</span><div><strong>Détecter & extraire</strong><p>Détecter les langages et les racines. Extraire la syntaxe avec tree-sitter ou un frontend dédié.</p></div></li><li><span>02</span><div><strong>Résoudre & relier</strong><p>Fusionner les symboles des index SCIP disponibles avec la structure syntaxique. Conserver la provenance des relations.</p></div></li><li><span>03</span><div><strong>Analyser & exposer</strong><p>Parcourir les dépendances, calculer cycles et propagation, puis exposer le modèle en GraphQL, JSON ou via MCP.</p></div></li></ol><div class="language-list" aria-label="Langages actuellement documentés"><span>Java</span><span>TypeScript / TSX</span><span>Python</span><span>Pharo / Tonel</span><span>Rust / SCIP</span></div><p class="detail-note">La profondeur d’analyse dépend du frontend et de la disponibilité d’un index sémantique.</p></div>
+          <div class="project-overview"><div class="project-meta"><span>THE ENGINE</span><span class="pill">Rust · CLI · library</span></div><h3>Model<span class="accent">.</span></h3><p class="project-pitch">Different languages.<br>One way to understand them.</p><p>Model builds a shared representation of a repository: files, classes, methods, relations and occurrences. One code model to query and analyze multi-language projects.</p><a class="text-link" href="https://github.com/badetitou/Model">Explore Model on GitHub <span aria-hidden="true">↗</span></a></div>
+          <div class="project-details"><ol class="pipeline"><li><span>01</span><div><strong>Detect & extract</strong><p>Detect languages and project roots. Extract syntax with tree-sitter or a dedicated frontend.</p></div></li><li><span>02</span><div><strong>Resolve & connect</strong><p>Merge symbols from available SCIP indexes with the syntactic structure. Preserve the provenance of each relation.</p></div></li><li><span>03</span><div><strong>Analyze & expose</strong><p>Follow dependencies, compute cycles and propagation, then expose the model through GraphQL, JSON or MCP.</p></div></li></ol><div class="language-list" aria-label="Currently documented languages"><span>Java</span><span>TypeScript / TSX</span><span>Python</span><span>Pharo / Tonel</span><span>Rust / SCIP</span></div><p class="detail-note">Analysis depth depends on the frontend and the availability of a semantic index.</p></div>
         </article>
 
         <div class="project-grid">
           <article class="project-card tool-card" id="structure">
-            <div class="project-meta"><span>LA CARTE</span><span class="pill">Proof of concept</span></div>
+            <div class="project-meta"><span>THE MAP</span><span class="pill">Proof of concept</span></div>
             <div class="project-title"><span class="project-icon structure-icon" aria-hidden="true">▦</span><h3>Structure</h3></div>
-            <p class="project-pitch">L’architecture, à la bonne échelle.</p><p>Un graphe de milliers de symboles devient une matrice <strong>couche × domaine</strong>. Les dépendances sont agrégées pour rendre l’ensemble lisible sur un écran.</p>
-            <ul class="check-list"><li>Explorer ce qu’une cellule appelle et ce qui l’appelle.</li><li>Visualiser les cellules modifiées et les appelants affectés par un diff Git.</li><li>Rapprocher front et back dans une même carte, avec des liens HTTP et GWT RPC reconnus.</li></ul>
-            <div class="project-bottom"><p>Desktop, CLI et extension pour les pull requests GitHub. L’extension travaille en WebAssembly, sans index SCIP.</p><a class="text-link" href="https://github.com/badetitou/Structure">Découvrir Structure <span aria-hidden="true">↗</span></a></div>
+            <p class="project-pitch">Architecture at the right scale.</p><p>A graph of thousands of symbols becomes a <strong>layer × domain</strong> matrix. Dependencies are aggregated so the whole picture fits on one screen.</p>
+            <ul class="check-list"><li>Explore what a cell calls and what calls it.</li><li>See changed cells and callers affected by a Git diff.</li><li>Bring frontend and backend into one map, with recognized HTTP and GWT RPC links.</li></ul>
+            <div class="project-bottom"><p>Desktop app, CLI and browser extension for GitHub pull requests. The extension runs in WebAssembly, without a SCIP index.</p><a class="text-link" href="https://github.com/badetitou/Structure">Discover Structure <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project-card tool-card" id="fluid-coding">
-            <div class="project-meta"><span>L’ATELIER DE REVIEW</span><span class="pill">En développement</span></div>
+            <div class="project-meta"><span>THE REVIEW WORKBENCH</span><span class="pill">In development</span></div>
             <div class="project-title"><span class="project-icon coding-icon" aria-hidden="true">⌘</span><h3>fluid-coding</h3></div>
-            <p class="project-pitch">Les agents codent.<br>Vous gardez le contexte.</p><p>Un atelier local pour comprendre et reviewer le travail des agents : carte de structure, tâches, <strong>Change Briefs</strong> et édition réunis dans le même espace.</p>
-            <ul class="check-list"><li>Préparer le travail avec un brief et le contexte du projet.</li><li>Examiner les propositions de patch selon des modes de confiance explicites.</li><li>Revenir à un état précédent grâce aux checkpoints de l’application des patches.</li></ul>
-            <div class="project-bottom"><p>Se connecte aux agents existants plutôt que de les remplacer. Projet en évolution ; l’accès au dépôt et aux builds peut être restreint.</p><a class="text-link" href="https://github.com/badetitou/fluid-coding">Voir le projet fluid-coding <span aria-hidden="true">↗</span></a></div>
+            <p class="project-pitch">Agents write code.<br>You keep the context.</p><p>A local workbench for understanding and reviewing agent output: a structure map, tasks, <strong>Change Briefs</strong> and editing in one place.</p>
+            <ul class="check-list"><li>Prepare work with a brief and project context.</li><li>Inspect proposed patches with explicit trust modes.</li><li>Return to a previous state using checkpoints saved when patches are applied.</li></ul>
+            <div class="project-bottom"><p>Connects to existing agents rather than replacing them. An evolving project; access to the repository and builds may be restricted.</p><a class="text-link" href="https://github.com/badetitou/fluid-coding">Explore fluid-coding <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project-card tool-card fluid-card" id="fluid">
-            <div><div class="project-meta"><span>L’EXPLORATEUR</span><span class="pill">Web · GraphQL · MCP</span></div><div class="project-title"><span class="project-icon fluid-icon" aria-hidden="true">≈</span><h3>fluid</h3></div><p class="project-pitch">Vos données. Votre point de vue.</p><p>Un explorateur pour toute API GraphQL, inspiré des inspecteurs Smalltalk. Connecté à Model, fluid permet de naviguer dans les concepts du code et d’ouvrir des tableaux de bord d’analyse.</p><div class="fluid-links"><a class="text-link" href="https://fluid.badetitou.fr/analyse/google/gson">Essayer sur google/gson <span aria-hidden="true">↗</span></a><a class="text-link subtle-link" href="https://github.com/badetitou/fluid">Le dépôt GitHub <span aria-hidden="true">↗</span></a></div></div>
-            <div class="fluid-workflow"><p class="mini-label">EXPLORER → COMPOSER → RÉUTILISER</p><ul class="check-list"><li><strong>Explorer les concepts</strong><span>Parcourir classes, méthodes et relations, de proche en proche.</span></li><li><strong>Décrire une vue</strong><span>Avec un assistant configuré, générer une vue déclarative : tableau, graphe ou métriques.</span></li><li><strong>La garder, sans rappeler le LLM</strong><span>Une vue sauvegardée se réexécute avec ses requêtes GraphQL.</span></li></ul><p class="detail-note">La démo d’analyse GitHub construit Model dans le navigateur. La génération de vues par IA nécessite une instance avec backend et fournisseur LLM.</p></div>
+            <div><div class="project-meta"><span>THE EXPLORER</span><span class="pill">Web · GraphQL · MCP</span></div><div class="project-title"><span class="project-icon fluid-icon" aria-hidden="true">≈</span><h3>fluid</h3></div><p class="project-pitch">Your data. Your perspective.</p><p>An explorer for any GraphQL API, inspired by Smalltalk inspectors. Connected to Model, fluid lets you navigate code concepts and open analysis dashboards.</p><div class="fluid-links"><a class="text-link" href="https://fluid.badetitou.fr/analyse/google/gson">Try it on google/gson <span aria-hidden="true">↗</span></a><a class="text-link subtle-link" href="https://github.com/badetitou/fluid">GitHub repository <span aria-hidden="true">↗</span></a></div></div>
+            <div class="fluid-workflow"><p class="mini-label">EXPLORE → COMPOSE → REUSE</p><ul class="check-list"><li><strong>Explore concepts</strong><span>Browse classes, methods and relations, one connection at a time.</span></li><li><strong>Describe a view</strong><span>With a configured assistant, generate a declarative view: a table, graph or metrics.</span></li><li><strong>Keep it, without calling the LLM again</strong><span>A saved view runs again using its GraphQL queries.</span></li></ul><p class="detail-note">The GitHub analysis demo builds Model in your browser. AI-generated views require an instance with a backend and an LLM provider.</p></div>
           </article>
         </div>
       </div>
     </section>
 
     <section class="section container" id="performances" aria-labelledby="performances-title">
-      <div class="section-heading"><p class="eyebrow section-number">03 / LA VITESSE, UTILE</p><div><h2 id="performances-title">Assez rapide pour rester<br>dans le fil de la réflexion.</h2><p>Une analyse sert vraiment quand on peut poser la question suivante sans perdre le contexte. Le stockage compact et les relations déjà calculées évitent de repartir des sources à chaque requête.</p></div></div>
-      <div class="metrics"><article><p class="metric-value">333<span>k</span></p><h3>entités dans un même modèle</h3><p>Sur le dépôt VS Code : environ 15 700 fichiers TypeScript et 2,1 millions de relations.</p></article><article><p class="metric-value">4,5<span>M</span></p><h3>occurrences conservées</h3><p>Les sites des relations sont conservés, pour revenir des dépendances aux emplacements du code.</p></article><article><p class="metric-value">1–8<span>ms</span></p><h3>pour les requêtes mesurées</h3><p>Exemples GraphQL sur le modèle de VS Code déjà construit et chargé en mémoire.</p></article></div>
-      <p class="benchmark-note"><span aria-hidden="true">↳</span> Mesures publiées dans la documentation de Model, pas une garantie sur tout projet. Les temps de requête n’incluent ni la construction du modèle ni l’indexation SCIP. <a href="https://github.com/badetitou/Model#numbers">Chiffres</a> · <a href="https://github.com/badetitou/Model/blob/main/docs/design.md">Méthode et détails</a></p>
+      <div class="section-heading"><p class="eyebrow section-number">03 / SPEED THAT MATTERS</p><div><h2 id="performances-title">Fast enough to stay<br>in your train of thought.</h2><p>Analysis is useful when you can ask the next question without losing context. Compact storage and precomputed relations avoid going back to the source files for every query.</p></div></div>
+      <div class="metrics"><article><p class="metric-value">333<span>k</span></p><h3>entities in a single model</h3><p>On the VS Code repository: around 15,700 TypeScript files and 2.1 million relations.</p></article><article><p class="metric-value">4.5<span>M</span></p><h3>occurrences preserved</h3><p>Relation sites are kept so you can trace dependencies back to their locations in the code.</p></article><article><p class="metric-value">1–8<span>ms</span></p><h3>for the measured queries</h3><p>Example GraphQL queries on the VS Code model, already built and loaded into memory.</p></article></div>
+      <p class="benchmark-note"><span aria-hidden="true">↳</span> Measurements published in Model’s documentation, not a guarantee for every project. Query times exclude model construction and SCIP indexing. <a href="https://github.com/badetitou/Model#numbers">Numbers</a> · <a href="https://github.com/badetitou/Model/blob/main/docs/design.md">Method and details</a></p>
     </section>
 
     <section class="section use-section" aria-labelledby="usages-title">
-      <div class="container"><div class="section-heading"><p class="eyebrow section-number">04 / EN PRATIQUE</p><div><h2 id="usages-title">Une question concrète.<br>Un bon point d’entrée.</h2></div></div>
-        <div class="use-grid"><a href="#structure"><span class="mini-label">PRENDRE EN MAIN UN PROJET</span><h3>« Comment tout<br>s’articule ? »</h3><p>Lire les domaines, les couches et leurs dépendances avant de plonger dans les fichiers.</p><span class="use-destination">Structure <span aria-hidden="true">↗</span></span></a><a href="#fluid-coding"><span class="mini-label">REVIEWER UN CHANGEMENT</span><h3>« Qu’est-ce que<br>ce patch touche ? »</h3><p>Combiner structure, contexte et propositions de l’agent pour mener une review informée.</p><span class="use-destination">Structure + fluid-coding <span aria-hidden="true">↗</span></span></a><a href="#fluid"><span class="mini-label">INVESTIGUER LE CODE</span><h3>« Où sont les cycles<br>et les points chauds ? »</h3><p>Explorer les concepts et les tableaux de bord, puis conserver les perspectives utiles.</p><span class="use-destination">Model + fluid <span aria-hidden="true">↗</span></span></a></div>
+      <div class="container"><div class="section-heading"><p class="eyebrow section-number">04 / IN PRACTICE</p><div><h2 id="usages-title">A concrete question.<br>The right place to start.</h2></div></div>
+        <div class="use-grid"><a href="#structure"><span class="mini-label">GET TO KNOW A PROJECT</span><h3>“How does it all<br>fit together?”</h3><p>Read the domains, layers and dependencies before diving into individual files.</p><span class="use-destination">Structure <span aria-hidden="true">↗</span></span></a><a href="#fluid-coding"><span class="mini-label">REVIEW A CHANGE</span><h3>“What does<br>this patch affect?”</h3><p>Combine structure, context and agent proposals for an informed review.</p><span class="use-destination">Structure + fluid-coding <span aria-hidden="true">↗</span></span></a><a href="#fluid"><span class="mini-label">INVESTIGATE THE CODE</span><h3>“Where are the cycles<br>and hotspots?”</h3><p>Explore concepts and dashboards, then keep the perspectives that help.</p><span class="use-destination">Model + fluid <span aria-hidden="true">↗</span></span></a></div>
       </div>
     </section>
 
     <section class="section container faq-section" aria-labelledby="faq-title">
-      <div><p class="eyebrow">QUELQUES REPÈRES</p><h2 id="faq-title">Du contexte,<br>sans boîte noire.</h2><p>Des projets en évolution, avec un principe : distinguer ce que le code nous dit de ce que l’on en déduit.</p></div>
+      <div><p class="eyebrow">A FEW THINGS TO KNOW</p><h2 id="faq-title">Context,<br>not a black box.</h2><p>Evolving projects with one guiding principle: separate what the code tells us from what we infer.</p></div>
       <div class="faq-list">
-        <details><summary>Quelle différence entre Model et les trois outils ?</summary><p>Model est le socle technique : un métamodèle neutre vis-à-vis des langages et des analyses réutilisables. Structure y ajoute une lecture architecturale et l’impact Git. fluid-coding propose un atelier de compréhension et de review. fluid est un explorateur GraphQL généraliste qui peut notamment explorer Model. L’intégration du socle est propre à chaque projet, ce n’est pas une chaîne imposée de quatre applications.</p></details>
-        <details><summary>Faut-il une IA pour analyser le code ?</summary><p>Non. L’extraction du modèle et les analyses de dépendances reposent sur le code et les index disponibles. Dans fluid, un LLM peut composer des vues ; les vues sauvegardées s’exécutent ensuite sans lui. Dans fluid-coding, les agents et l’enrichissement narratif complètent les faits d’analyse, sans les remplacer.</p></details>
-        <details><summary>Quelle précision peut-on attendre des relations ?</summary><p>tree-sitter apporte la structure syntaxique. Lorsqu’un index SCIP est disponible, il apporte la résolution sémantique des symboles. Sans cet index, certaines relations restent approximatives ou absentes. L’analyse GitHub dans fluid et l’extension navigateur de Structure n’exécutent pas d’indexeur SCIP. L’impact statique ne garantit pas de couvrir la réflexion, l’injection de dépendances ou tous les comportements dynamiques.</p></details>
-        <details><summary>Le code reste-t-il sur ma machine ?</summary><p>Model peut fonctionner localement, tout comme Structure et l’atelier fluid-coding. La démo web de fluid télécharge les sources d’un dépôt public depuis GitHub et construit le modèle dans votre navigateur. Si vous configurez un agent ou un fournisseur LLM, ses propres paramètres et règles de transmission s’appliquent : « local » ne signifie pas automatiquement « aucune connexion réseau ».</p></details>
-        <details><summary>Par où commencer, sans rien installer ?</summary><p>Ouvrez <a href="https://fluid.badetitou.fr/analyse/google/gson">l’analyse de google/gson dans fluid</a>, puis le tableau de bord Code analysis. Pour construire un modèle local avec la résolution des symboles, suivez le <a href="https://github.com/badetitou/Model#quick-start">guide de démarrage de Model</a>. Structure propose aussi une <a href="https://github.com/badetitou/Structure/releases/latest">extension navigateur dans ses releases</a>.</p></details>
+        <details><summary>How does Model differ from the three tools?</summary><p>Model is the technical foundation: a language-neutral metamodel and reusable analyses. Structure adds an architectural view and Git impact analysis. fluid-coding provides a workbench for understanding and review. fluid is a general-purpose GraphQL explorer that can also explore Model. Each project integrates the foundation in its own way; these are not four applications you must run in sequence.</p></details>
+        <details><summary>Do I need AI to analyze code?</summary><p>No. Model extraction and dependency analysis rely on the code and available indexes. In fluid, an LLM can compose views; saved views then run without it. In fluid-coding, agents and narrative enrichment complement analysis facts rather than replacing them.</p></details>
+        <details><summary>How accurate are the relations?</summary><p>tree-sitter provides the syntactic structure. When a SCIP index is available, it adds semantic symbol resolution. Without that index, some relations remain approximate or absent. GitHub analysis in fluid and Structure’s browser extension do not run a SCIP indexer. Static impact analysis cannot guarantee coverage of reflection, dependency injection or every dynamic behavior.</p></details>
+        <details><summary>Does my code stay on my machine?</summary><p>Model can run locally, as can Structure and the fluid-coding workbench. The fluid web demo downloads source files from a public GitHub repository and builds the model in your browser. If you configure an agent or LLM provider, its own settings and data transmission rules apply: “local” does not automatically mean “no network connections.”</p></details>
+        <details><summary>Where can I start without installing anything?</summary><p>Open <a href="https://fluid.badetitou.fr/analyse/google/gson">the google/gson analysis in fluid</a>, then the Code analysis dashboard. To build a local model with symbol resolution, follow <a href="https://github.com/badetitou/Model#quick-start">Model’s quick-start guide</a>. Structure also provides a <a href="https://github.com/badetitou/Structure/releases/latest">browser extension in its releases</a>.</p></details>
       </div>
     </section>
 
-    <section class="container closing-section" aria-labelledby="closing-title"><div class="closing-grid" aria-hidden="true"></div><p class="eyebrow"><span class="status-dot"></span> DU CODE AUX RELATIONS. DES RELATIONS À LA COMPRÉHENSION.</p><h2 id="closing-title">Ne lisez pas seulement le code.<br><em>Voyez ce qui le relie.</em></h2><div class="actions"><a class="button button-light" href="https://fluid.badetitou.fr/analyse/google/gson">Explorer un dépôt dans fluid <span aria-hidden="true">↗</span></a><a class="closing-link" href="https://github.com/badetitou/Model">Commencer avec Model <span aria-hidden="true">↗</span></a></div><p class="closing-note">La démo utilise un dépôt public et une analyse syntaxique dans le navigateur.</p></section>
+    <section class="container closing-section" aria-labelledby="closing-title"><div class="closing-grid" aria-hidden="true"></div><p class="eyebrow"><span class="status-dot"></span> FROM CODE TO CONNECTIONS. FROM CONNECTIONS TO UNDERSTANDING.</p><h2 id="closing-title">Don’t just read the code.<br><em>See what connects it.</em></h2><div class="actions"><a class="button button-light" href="https://fluid.badetitou.fr/analyse/google/gson">Explore a repository in fluid <span aria-hidden="true">↗</span></a><a class="closing-link" href="https://github.com/badetitou/Model">Get started with Model <span aria-hidden="true">↗</span></a></div><p class="closing-note">The demo uses a public repository and browser-based syntactic analysis.</p></section>
   </main>
 
-  <footer class="container site-footer"><div class="footer-top"><a class="brand" href="./"><img src="./assets/mark.svg" width="28" height="28" alt="">model<span class="brand-dot">.</span></a><p>Des outils pour comprendre le logiciel.<br>Un écosystème imaginé et développé par <a href="https://badetitou.fr">Badetitou</a>.</p><a class="back-top" href="#contenu">Retour en haut <span aria-hidden="true">↑</span></a></div><div class="footer-bottom"><span>model.badetitou.fr</span><nav aria-label="Dépôts des projets"><a href="https://github.com/badetitou/Model">Model ↗</a><a href="https://github.com/badetitou/Structure">Structure ↗</a><a href="https://github.com/badetitou/fluid-coding">fluid-coding ↗</a><a href="https://github.com/badetitou/fluid">fluid ↗</a></nav><a href="https://badetitou.fr">badetitou.fr ↗</a></div><p class="source-note">Présentation fondée sur les README et la documentation des projets. Fonctionnalités et disponibilité évoluent : les dépôts font référence.</p></footer>
+  <footer class="container site-footer"><div class="footer-top"><a class="brand" href="./"><img src="./assets/mark.svg" width="28" height="28" alt="">model<span class="brand-dot">.</span></a><p>Tools for understanding software.<br>An ecosystem designed and developed by <a href="https://badetitou.fr">Badetitou</a>.</p><a class="back-top" href="#contenu">Back to top <span aria-hidden="true">↑</span></a></div><div class="footer-bottom"><span>model.badetitou.fr</span><nav aria-label="Project repositories"><a href="https://github.com/badetitou/Model">Model ↗</a><a href="https://github.com/badetitou/Structure">Structure ↗</a><a href="https://github.com/badetitou/fluid-coding">fluid-coding ↗</a><a href="https://github.com/badetitou/fluid">fluid ↗</a></nav><a href="https://badetitou.fr">badetitou.fr ↗</a></div><p class="source-note">Based on the projects’ READMEs and documentation. Features and availability evolve: the repositories are the source of truth.</p></footer>
 </body>
 </html>
