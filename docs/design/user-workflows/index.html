@@ -404,7 +404,7 @@ PLACE, CHOICES (too many choices at once), DEAD (control or flow that leads nowh
 <td>Title “The shape of the change”, Matrix/Table toggle, “Structure matrix” with 2 pills, legend, cell inspector, collapsed “Analysis” panel</td>
 <td>Select a cell; open Analysis</td>
 <td>0002, 0033, 0039</td>
-<td>JARGON: “cells”, “symbols”, “d1/d2”, “generation” (<code>:110</code>) and a footer “click a cell to open /code” (a route path as UI text, <code>:111</code>). Analysis (signed delta, cycles) is collapsed under the matrix; Home’s “Model health” card shows similar counts (DUP).</td>
+<td>JARGON: “cells”, “symbols”, “d1/d2”, “generation” (<code>:110</code>) . Analysis (signed delta, cycles) is collapsed under the matrix; Home’s “Model health” card shows similar counts (DUP).</td>
 </tr>
 <tr>
 <td>4.5</td>
@@ -731,9 +731,9 @@ Create. This page is already near the right size; its problem is the frame aroun
 </tr>
 <tr>
 <td>R1</td>
-<td>Rail Now / Structure / Code / Changes (red count) / Tags (violet count) / Tasks (<code>NavRail.tsx:19-34</code>)</td>
+<td>Rail Now / Structure / Changes (red count) / Tags (violet count) / Tasks (<code>NavRail.tsx:19-34</code>)</td>
 <td>nav</td>
-<td>keep Now, Tasks, Changes, Structure; hide Code and Tags until used (Tags only matters with proposals)</td>
+<td>keep Now, Tasks, Changes, Structure; hide Tags until used (Tags only matters with proposals)</td>
 </tr>
 <tr>
 <td>R2</td>
@@ -917,12 +917,12 @@ Changes gets the same action bar. Trade-off: one consistent global state for all
 at the cost of an extra global concept to teach.</li>
 </ul>
 <h3 id="4-navigation-rail-versus-workflow-stages">4. Navigation rail versus workflow stages</h3>
-<p>Evidence: rail items Now, Structure, Code, Changes, Tags, Tasks, Teams, Settings (<code>NavRail.tsx:19-40</code>) are
+<p>Evidence: rail items Now, Structure, Changes, Tags, Tasks, Teams, Settings (<code>NavRail.tsx:19-40</code>) are
 object types, while the workflows are Describe, Work, Review, Merge; session analysis is outside the rail
 (ADR-0028); Tags and Teams have no step in W1 to W4 (Tags only through “proposed” counts, ADR-0004).</p>
 <ul>
 <li><strong>A. Stage rail.</strong> Rail = Home, Board, Review (Changes + Structure + analysis as tabs of one page), Settings;
-Code, Tags and Teams move under Settings or a “More” item. Trade-off: the rail now tells the story and has four
+Tags and Teams move under Settings or a “More” item. Trade-off: the rail now tells the story and has four
 entries; Structure and Code lose one-click access and tabs must carry the scoped state.</li>
 <li><strong>B. Keep the object rail, mark the path.</strong> Keep all pages, but group them (“Work”: Home, Board; “Inspect”:
 Changes, Structure, Code; “Manage”: Tags, Teams, Settings), show only counters that need action, and hide
@@ -961,7 +961,7 @@ current friction.</li>
 <h3 id="7-chrome-that-exposes-internals">7. Chrome that exposes internals</h3>
 <p>Evidence: status popover with 12 internal facts (<code>layout/statusModel.ts:51-73</code>); 8 chat controls per field
 (<code>AgentControls.tsx:59-122</code>); “Task brief” with Read/Check/Rules (<code>TaskDetail.tsx:46-60</code>); route path in UI text
-(“click a cell to open /code”, <code>StructurePage.tsx:111</code>); ids such as “local:14”, <code>generation</code>.</p>
+(removed with the Code page); ids such as “local:14”, <code>generation</code>.</p>
 <ul>
 <li><strong>A. Progressive disclosure by default.</strong> Every surface shows the minimum (textarea and send; dot and
 warnings; brief and actions) and one “Details” disclosure reveals the rest, as <code>/setup</code> already does
@@ -1014,7 +1014,7 @@ or <code>components/</code> reads <code>location.search</code>).</li>
 <tr>
 <td>4</td>
 <td>Rail versus workflow stages</td>
-<td><strong>A</strong>: stage rail Home, Board, Review, Settings; Code, Tags, Teams under More</td>
+<td><strong>A</strong>: stage rail Home, Board, Review, Settings; Tags, Teams under More</td>
 <td>Review = Changes, Structure, analysis as tabs; covers #158 wave 2 “page hierarchy”</td>
 </tr>
 <tr>
