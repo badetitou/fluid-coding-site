@@ -206,6 +206,7 @@ h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -1.5px; line-height: 1.2
 .check-list li::before { position: absolute; content: "+"; left: 0; color: var(--muted); font-family: var(--mono); }
 .project-bottom { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
 .project-bottom p { font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.8; }
+.project-bottom .fluid-links { margin-top: 0; }
 .fluid-card { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 65px; }
 .fluid-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 24px; }
 .subtle-link { color: var(--muted); }

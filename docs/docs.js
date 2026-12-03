@@ -36,3 +36,76 @@ if (matrix && status) {
     });
   });
 }
+
+const impactDemo = document.querySelector("#docs-impact-demo");
+const impactStatus = document.querySelector("#docs-impact-status");
+
+if (impactDemo && impactStatus) {
+  const nodes = [...impactDemo.querySelectorAll("[data-impact-node]")];
+  const edges = [...impactDemo.querySelectorAll("[data-impact-edge]")];
+  const callers = new Map();
+  const labels = new Map(nodes.map((node) => [node.dataset.impactNode, node.dataset.label]));
+  let selected = "account-mapper";
+
+  edges.forEach((edge) => {
+    const targetCallers = callers.get(edge.dataset.to) ?? new Set();
+    targetCallers.add(edge.dataset.from);
+    callers.set(edge.dataset.to, targetCallers);
+  });
+
+  function getCallers(id) {
+    const result = new Set();
+    const pending = [id];
+    while (pending.length) {
+      for (const caller of callers.get(pending.pop()) ?? []) {
+        if (!result.has(caller)) {
+          result.add(caller);
+          pending.push(caller);
+        }
+      }
+    }
+    return result;
+  }
+
+  function render() {
+    const impacted = getCallers(selected);
+    const active = new Set([selected, ...impacted]);
+
+    nodes.forEach((node) => {
+      const graph = node.closest("[data-impact-graph]").dataset.impactGraph;
+      const id = node.dataset.impactNode;
+      node.classList.toggle("is-selected", id === selected);
+      node.classList.toggle("is-impacted", graph === "impact" && impacted.has(id));
+      node.classList.toggle("is-muted", graph === "impact" && !active.has(id));
+      node.setAttribute("aria-pressed", String(id === selected));
+    });
+
+    edges.forEach((edge) => {
+      const graph = edge.closest("[data-impact-graph]").dataset.impactGraph;
+      const path = impacted.has(edge.dataset.from) && active.has(edge.dataset.to);
+      edge.classList.toggle("is-impact-path", graph === "impact" && path);
+      edge.classList.toggle("is-muted", graph === "impact" && !path);
+    });
+
+    const names = [...impacted].map((id) => labels.get(id));
+    impactStatus.textContent = names.length
+      ? `If ${labels.get(selected)} changes, ${names.join(" and ")} may be impacted. Simplified sample graph.`
+      : `If ${labels.get(selected)} changes, no callers are connected in this sample graph.`;
+  }
+
+  nodes.forEach((node) => {
+    const select = () => {
+      selected = node.dataset.impactNode;
+      render();
+    };
+    node.addEventListener("click", select);
+    node.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        select();
+      }
+    });
+  });
+
+  render();
+}
