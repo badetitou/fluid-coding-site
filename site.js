@@ -8,6 +8,14 @@ let deleting = true;
 let animate = !reducedMotion.matches;
 let headlineTimer;
 
+function capture(event, properties) {
+  window.posthog?.capture(event, properties);
+}
+
+function logInteraction(message, attributes) {
+  window.posthog?.logger?.info(message, attributes);
+}
+
 function stopHeadline() {
   clearTimeout(headlineTimer);
   headline.classList.remove("is-animating");
@@ -48,6 +56,8 @@ function syncHeadline() {
 
 headlineToggle.addEventListener("click", () => {
   animate = !animate;
+  capture("headline_animation_toggled", { animation_enabled: animate });
+  logInteraction("headline animation preference changed", { animation_enabled: animate });
   syncHeadline();
 });
 reducedMotion.addEventListener("change", () => {
@@ -136,6 +146,14 @@ function renderMatrix() {
 for (const cell of cells) {
   cell.addEventListener("click", () => {
     selectedCell = selectedCell === cell.dataset.cell && currentView === "architecture" ? null : cell.dataset.cell;
+    capture("architecture_cell_selected", {
+      cell: cell.dataset.cell,
+      selection_action: selectedCell ? "selected" : "cleared",
+    });
+    logInteraction("architecture cell selection changed", {
+      cell: cell.dataset.cell,
+      selection_action: selectedCell ? "selected" : "cleared",
+    });
     renderMatrix();
   });
 }
@@ -144,9 +162,23 @@ for (const button of viewButtons) {
   button.addEventListener("click", () => {
     currentView = button.dataset.view;
     selectedCell = null;
+    capture("architecture_view_selected", { view: currentView });
+    logInteraction("architecture view selected", { view: currentView });
     for (const viewButton of viewButtons) {
       viewButton.setAttribute("aria-pressed", String(viewButton === button));
     }
     renderMatrix();
   });
 }
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
+
+  const destination = new URL(link.href).hostname;
+  if (destination === window.location.hostname) return;
+
+  capture("outbound_link_followed", {
+    destination: destination === "github.com" ? "github" : destination === "fluid.badetitou.fr" ? "fluid_demo" : "other",
+  });
+});
